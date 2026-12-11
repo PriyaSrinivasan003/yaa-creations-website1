@@ -47,8 +47,8 @@ export default function AboutPage() {
         </section>
         <section className="section" aria-labelledby="ceo-title">
           <div className="wrap split">
-            <figure className="slot portrait">
-              <span className="ph">Placeholder: photo of Eswaran Arumugam</span>
+            <figure className="portrait">
+              <img src="/eswaran.jpg" alt="Eswaran Arumugam, Co-Founder and CEO" width="400" height="400" loading="lazy" />
             </figure>
             <div className="prose">
               <p className="eyebrow">Meet our CEO</p>

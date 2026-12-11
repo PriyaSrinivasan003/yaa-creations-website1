@@ -1,82 +1,16 @@
-// Home products: two full-screen chapters whose device screens follow the scroll, then three more.
-// The screens are illustrative interfaces, not real screenshots; they carry no real data.
+// Home products: two full-screen chapters that follow the scroll, then three more.
+// The DocMotez screens are illustrative interfaces, not real screenshots; they carry no real data.
 import Link from 'next/link';
 
 const Check = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>
 );
 
-const NAV = ['Attendance', 'People', 'Payroll'];
-const Side = ({ on }) => (
-  <aside>
-    <b>YaaConnect</b>
-    {NAV.map((item) => <span key={item} className={item === on ? 'on' : undefined}>{item}</span>)}
-  </aside>
+// A real picture of the product. The view leans towards the device that matches each chapter.
+const Devices = () => (
+  <img className="yc-shot" src="/products/yaaconnect.png" width="953" height="784" loading="lazy"
+    alt="YaaConnect on a phone, a laptop and a tablet, showing the dashboard, salary slips and attendance reports" />
 );
-
-function Laptop() {
-  return (
-    <div className="laptop" role="img" aria-label="Illustrative YaaConnect screens: attendance check-in, onboarding with HR Copilot, and payroll">
-      <div className="screens">
-        <div className="screen is-active app">
-          <Side on="Attendance" />
-          <div className="app-main">
-            <h5>Check in</h5>
-            <div className="app-two">
-              <div className="app-card face">
-                <div className="face-ring"><i /><u /></div>
-                <p className="ok"><Check />Liveness confirmed</p>
-              </div>
-              <div className="app-card fence">
-                <svg viewBox="0 0 160 110" aria-hidden="true">
-                  <path className="road" d="M-5 78C40 70 62 30 105 36S150 20 170 8M40 -5C52 40 100 74 112 115" />
-                  <circle className="ring" cx="86" cy="52" r="34" />
-                  <circle className="me" cx="86" cy="52" r="6" />
-                </svg>
-                <p className="ok"><Check />Inside the office fence</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="screen app">
-          <Side on="People" />
-          <div className="app-main">
-            <h5>New joiner</h5>
-            <div className="app-two">
-              <ul className="app-card todo">
-                <li className="done"><Check />Offer accepted</li>
-                <li className="done"><Check />Documents received</li>
-                <li><i />Laptop assigned</li>
-                <li><i />First-day plan</li>
-              </ul>
-              <div className="app-card chat-ui">
-                <b>HR Copilot</b>
-                <p className="me">How do I apply for leave?</p>
-                <p>Open Leave, choose your dates and send the request to your manager.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="screen app">
-          <Side on="Payroll" />
-          <div className="app-main">
-            <h5>Payroll run</h5>
-            <ol className="app-flow">
-              <li><b>Attendance</b><span>Days and hours</span></li>
-              <li><b>Payroll</b><span>Calculated from them</span></li>
-              <li><b>Payslips</b><span>Ready to share</span></li>
-            </ol>
-            <div className="app-card rows">
-              {['Employee A', 'Employee B', 'Employee C'].map((name) => (
-                <p key={name}><span>{name}</span><em>Attendance linked</em><Check /></p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Phone() {
   return (
@@ -118,7 +52,7 @@ function Phone() {
 
 const SHOWS = [
   {
-    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Laptop,
+    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Devices, real: true,
     href: 'https://yaaconnect.com/',
     chapters: [
       ['Attendance you can trust', 'Face liveness and geo-fenced check-in, for startups, small businesses and enterprises.'],
@@ -159,7 +93,7 @@ export default function Products() {
         <h2 id="products-title">Five products of our own. <span>Made for clinics, HR teams, turfs and everyday life.</span></h2>
       </header>
 
-      {SHOWS.map(({ id, tone, name, kind, Device, href, chapters }) => (
+      {SHOWS.map(({ id, tone, name, kind, Device, real, href, chapters }) => (
         <article key={id} className={`show show-${tone}`} aria-labelledby={`show-${id}`}>
           <div className="show-pin">
             <div className="wrap show-grid">
@@ -178,7 +112,7 @@ export default function Products() {
               </div>
               <div className="show-device">
                 <Device />
-                <p><span className="ph">Illustrative interface</span></p>
+                {!real && <p><span className="ph">Illustrative interface</span></p>}
               </div>
             </div>
           </div>

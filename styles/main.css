@@ -115,10 +115,6 @@ h2 { font-size: clamp(2.4rem, 6vw, 5.5rem); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Press ---------- */
-.press-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
-.press-grid article { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; padding: 1.75rem; min-height: 15rem; border: 1px solid rgb(11 15 14 / .18); border-top: 4px solid var(--navy); border-radius: 6px 6px 18px 18px; }
-.press-grid h3 { font-size: 1.8rem; }
-.press-grid p { margin-top: auto; color: var(--grey-dark); font-size: .85rem; }
 
 /* ---------- Inner pages (not designed yet) ---------- */
 .stub { min-height: 80svh; display: grid; align-content: center; justify-items: start; gap: 1.5rem; padding-block: 9rem 5rem; }
@@ -158,12 +154,6 @@ html.lenis, html.lenis body { height: auto; }
 .more-products h3 { font-size: 1.9rem; margin: .75rem 0 .4rem; }
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
 .duo h3 { font-size: 1.7rem; margin-bottom: .75rem; }
-.press-grid article { position: relative; gap: 1.25rem; }
-.press-grid .pub { margin: 0; color: var(--pink-dark); font: 700 .8rem var(--body); letter-spacing: .1em; text-transform: uppercase; }
-.press-grid h3 { font-size: 1.45rem; line-height: 1.15; }
-.press-grid h3 a { text-decoration: none; }
-.press-grid h3 a:hover { text-decoration: underline; }
-.press-grid h3 a::after { content: ''; position: absolute; inset: 0; }
 
 /* ---------- Inner pages ---------- */
 .page-hero { padding-block: 11rem 5rem; }
@@ -177,7 +167,8 @@ blockquote { border-left: 3px solid var(--orange); padding-left: 1.5rem; margin-
 blockquote p { font: 600 clamp(1.5rem, 2.6vw, 2.2rem)/1.2 var(--display); }
 blockquote footer { margin-top: .75rem; color: var(--grey); }
 .slot { display: grid; place-items: center; padding: 1rem; text-align: center; color: var(--grey); background: var(--navy); border: 1px dashed rgb(244 241 234 / .3); border-radius: 20px; }
-.portrait { aspect-ratio: 4 / 5; align-self: start; }
+.portrait { aspect-ratio: 4 / 5; align-self: start; justify-self: center; width: 100%; max-width: 24rem; overflow: hidden; border-radius: 20px; background: var(--navy); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .watch iframe { display: block; width: 100%; max-width: 62rem; aspect-ratio: 16 / 9; border: 0; border-radius: 20px; margin-block: 2rem; background: var(--navy); }
 .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
 .chips a { padding: .5rem 1.1rem; border: 1px solid rgb(244 241 234 / .35); border-radius: 99px; text-decoration: none; }
@@ -186,6 +177,11 @@ blockquote footer { margin-top: .75rem; color: var(--grey); }
 .product-row.alt .slot { background: var(--ink); }
 .product-row .split { grid-template-columns: 1.4fr 1fr; }
 .product-row.alt .prose { order: 2; }
+.phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(.75rem, 2vw, 1.5rem); padding-bottom: 3rem; }
+.phones img { width: min(50%, 16rem); height: auto; border-radius: 13% / 6%; box-shadow: 0 0 0 1px rgb(244 241 234 / .18), 0 30px 60px -28px rgb(0 0 0 / .9); }
+.phones img + img { translate: 0 3rem; }
+.product-row .shot img { display: block; width: 100%; height: auto; }
+.product-row .screen-shot img { border: 6px solid #1b201f; border-radius: 14px; box-shadow: 0 30px 60px -28px rgb(0 0 0 / .8); }
 .ticks li { position: relative; padding-left: 1.6rem; margin-bottom: .4rem; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
 .slot.handset { width: min(17rem, 70vw); aspect-ratio: 9 / 18; justify-self: center; border: 9px solid #1b201f; border-radius: 36px; box-shadow: 0 0 0 1px #3a4240; }
@@ -194,8 +190,11 @@ blockquote footer { margin-top: .75rem; color: var(--grey); }
 .service-list img { width: 100%; height: 12rem; object-fit: contain; margin-bottom: 1rem; }
 .service-list h2 { font-size: 1.7rem; margin-bottom: .5rem; }
 .tech { display: flex; flex-wrap: wrap; gap: .6rem; }
-.tech li { padding: .6rem 1.2rem; border: 1px solid rgb(11 15 14 / .25); border-radius: 99px; font-weight: 500; }
-.also { margin-top: 3rem; max-width: 55rem; color: var(--grey-dark); }
+.tech li { display: flex; align-items: center; gap: .65rem; padding: .35rem 1.2rem .35rem .4rem; border: 1px solid rgb(127 127 127 / .45); border-radius: 99px; font-weight: 500; transition: translate .25s, border-color .25s; }
+.tech li:hover { translate: 0 -3px; border-color: var(--orange); }
+/* A white disc keeps every logo readable on light and dark sections */
+.tech i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px -3px rgb(11 15 14 / .35); }
+.tech img { width: 1.4rem; height: 1.4rem; object-fit: contain; }
 .cta-band { text-align: center; }
 .cta-band h2 { margin-bottom: 2.5rem; }
 @media (max-width: 800px) {

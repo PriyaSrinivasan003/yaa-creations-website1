@@ -6,22 +6,25 @@ import { gsap, ScrollTrigger, smooth, prefersReduced } from '@/lib/motion';
 
 // To use a real photo: put it in public/life/ and add  photo: '/life/name.jpg'  to its entry.
 // The drawing and the "Placeholder" tag are then replaced.
+// Optional: ratio keeps a wide photo uncropped; tall (with focus) crops a portrait on the wall only.
 const MOMENTS = [
-  { art: 'launch', title: 'YaaConnect launch', text: 'Launched by Mr. Sivasankaran, Aircel founder' },
-  { art: 'anniversary', title: 'Anniversary', text: 'Another year of building together' },
+  { art: 'launch', title: 'YaaConnect launch', text: 'Launched by Mr. Sivasankaran, Aircel founder', photo: '/life/launch.jpg' },
+  { art: 'anniversary', title: '5th Anniversary', text: 'Five years of building together', photo: '/life/anniversary.jpg' },
   { art: 'pongal', title: 'Pongal 2026', text: 'Tradition at the heart of our office' },
   { art: 'newyear', title: 'New Year 2026', text: 'New year, new ideas' },
-  { art: 'mensday', title: 'Men’s Day', text: 'Cheering the people in our team' },
-  { art: 'lunch', title: 'Team lunch', text: 'Good food, better conversations' },
+  { art: 'mensday', title: 'Men’s Day', text: 'Cheering the people in our team', photo: '/life/mensday.jpg' },
+  { art: 'lunch', title: 'Team outing and lunch', text: 'Good food, better conversations', photo: '/life/outing.jpg', ratio: '16 / 9' },
   { art: 'discussion', title: 'Project discussion', text: 'Where solutions take shape' },
+  { art: 'lamp', title: 'Lighting the lamp', text: 'A traditional start at our office', photo: '/life/lamp.jpg', tall: true, focus: '50% 38%' },
+  { art: 'cake', title: 'Sharing the cake', text: 'Sweet moments with the team', photo: '/life/cake.jpg', tall: true, focus: '50% 18%' },
 ];
 
 const number = (i) => String(i + 1).padStart(2, '0');
 
 function Picture({ moment }) {
   return (
-    <span className="picture">
-      <img src={moment.photo || `/life/${moment.art}.svg`} alt={moment.photo ? moment.title : ''} width="800" height="600" />
+    <span className={moment.tall ? 'picture is-tall' : 'picture'} style={{ aspectRatio: moment.ratio }}>
+      <img src={moment.photo || `/life/${moment.art}.svg`} alt={moment.photo ? moment.title : ''} width="800" height="600" style={{ objectPosition: moment.focus }} />
       {!moment.photo && <span className="ph">Placeholder: photo to come</span>}
     </span>
   );

@@ -56,8 +56,9 @@ export default function ProductsPage() {
               </ul>
               <a className="btn btn-solid" href="https://play.google.com/store/apps/details?id=com.docdentq" target="_blank" rel="noopener">View on Google Play</a>
             </div>
-            <figure className="slot handset">
-              <span className="ph">Placeholder: Doc DentQ screenshot</span>
+            <figure className="shot screen-shot">
+              <img src="/products/docdentq.jpg" width="1920" height="912" loading="lazy"
+                alt="Doc DentQ appointments screen showing the clinical schedule" />
             </figure>
           </div>
         </section>
@@ -76,8 +77,9 @@ export default function ProductsPage() {
               </ul>
               <a className="btn btn-solid" href="https://yaaconnect.com/" target="_blank" rel="noopener">Visit YaaConnect</a>
             </div>
-            <figure className="slot handset">
-              <span className="ph">Placeholder: YaaConnect screenshot</span>
+            <figure className="shot">
+              <img src="/products/yaaconnect.png" width="953" height="784" loading="lazy"
+                alt="YaaConnect on a phone, a laptop and a tablet, showing the dashboard, salary slips and attendance reports" />
             </figure>
           </div>
         </section>
@@ -115,8 +117,11 @@ export default function ProductsPage() {
               </ul>
               <a className="btn btn-solid" href="https://aarudamai.com/" target="_blank" rel="noopener">Visit Aarudam AI</a>
             </div>
-            <figure className="slot handset">
-              <span className="ph">Placeholder: Aarudam AI screenshot</span>
+            <figure className="phones">
+              <img src="/products/aarudam-chart.jpg" width="600" height="1308" loading="lazy"
+                alt="Aarudam AI birth chart screen in the South Indian style" />
+              <img src="/products/aarudam-match.jpg" width="600" height="1364" loading="lazy"
+                alt="Aarudam AI compatibility screen with a Guna Milan score" />
             </figure>
           </div>
         </section>

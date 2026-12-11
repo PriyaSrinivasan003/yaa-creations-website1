@@ -1,0 +1,21 @@
+/* Finishing details across the whole site. Imported last. */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+p, li, dd, figcaption { text-wrap: pretty; }
+
+/* Buttons and cards answer the press */
+.btn, .pill, .choice { transition: background-color .2s, color .2s, border-color .2s, scale .12s ease-out; }
+.btn:active, .pill:active, .choice:active, .viewer-bar button:active { scale: .96; }
+.whatsapp:active, .reach-item:active, .h-more a:active { scale: .98; }
+
+/* A hairline keeps photo edges from melting into the background */
+.picture img, .lead figure img { outline: 1px solid rgb(0 0 0 / .12); outline-offset: -1px; }
+.portrait { outline: 1px solid rgb(255 255 255 / .14); outline-offset: -1px; }
+
+/* Looping animations rest while off screen (SiteEffects adds the class) */
+.is-away, .is-away * { animation-play-state: paused !important; }
+
+/* Easier tapping on phones and tablets */
+@media (max-width: 900px) {
+  .footer-col a { padding-block: .45rem; }
+  .to-top, .road a { display: inline-block; padding-block: .55rem; }
+}
