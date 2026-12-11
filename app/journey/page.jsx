@@ -1,0 +1,119 @@
+import Link from 'next/link';
+import JourneyEffects from '@/components/JourneyEffects';
+
+export const metadata = {
+  title: "Our Journey, 2019 to 2026 | Yaa Creations",
+  description: "Yaa Creations from 2019 to 2026: from Rasipuram to the World.",
+};
+
+export default function JourneyPage() {
+  return (
+    <>
+      <main id="main">
+        <section className="trail" aria-labelledby="journey-title">
+          <div className="track">
+            <svg className="wire wire-dim" aria-hidden="true">
+              <path />
+            </svg>
+            <svg className="wire wire-lit" aria-hidden="true">
+              <path />
+            </svg>
+            <div className="panel intro">
+              <p className="eyebrow">Our Journey</p>
+              <h1 id="journey-title">It started small, in <span className="accent">Rasipuram.</span></h1>
+              <span className="node seed is-lit" aria-hidden="true" />
+              <p className="before">In <span className="mono">2011</span>, Eswaran begins his software career in Chennai. In <span className="mono">2019</span>, with two laptops, Yaa Creations begins.</p>
+              <p className="hint">Scroll to follow the line.</p>
+            </div>
+            <ol className="years">
+              <li className="panel year" id="y2019">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2019</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono">2019</h2>
+                  <p>Yaa Creations is founded.</p>
+                </div>
+              </li>
+              <li className="panel year" id="y2020">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2020</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono">2020</h2>
+                  <p>Office opens near home; the team faces the lockdown.</p>
+                </div>
+              </li>
+              <li className="panel year" id="y2021">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2021</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono">2021</h2>
+                  <p>A small team rebuilds, project by project.</p>
+                </div>
+              </li>
+              <li className="panel year" id="y2022">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2022</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono">2022</h2>
+                  <p>Team grows to 7.</p>
+                </div>
+              </li>
+              <li className="panel year" id="y2023">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2023–25</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono range">2023–25</h2>
+                  <p>Team passes 20; work reaches overseas clients.</p>
+                </div>
+              </li>
+              <li className="panel year" id="y2026">
+                <figure className="photo">
+                  <span className="ph">Placeholder: photo from 2026</span>
+                </figure>
+                <span className="node" aria-hidden="true" />
+                <div className="story">
+                  <h2 className="mono">2026</h2>
+                  <p>Five products and seven countries.</p>
+                </div>
+              </li>
+            </ol>
+            <div className="panel finale">
+              <span className="node" aria-hidden="true" />
+              <h2>From Rasipuram to the World.</h2>
+              <canvas className="map" role="img" aria-label="World map with lines from Rasipuram to India, Sri Lanka, Singapore, Malaysia, Qatar, Germany and Canada" />
+              <ul className="lit-list">
+                <li>India</li>
+                <li>Sri Lanka</li>
+                <li>Singapore</li>
+                <li>Malaysia</li>
+                <li>Qatar</li>
+                <li>Germany</li>
+                <li>Canada</li>
+              </ul>
+              <Link className="btn btn-solid" href="/contact">Book a Demo</Link>
+            </div>
+          </div>
+          <nav className="year-nav" aria-label="Jump to a year">
+            <button type="button" className="mono" data-year="2019">2019</button>
+            <button type="button" className="mono" data-year="2020">2020</button>
+            <button type="button" className="mono" data-year="2021">2021</button>
+            <button type="button" className="mono" data-year="2022">2022</button>
+            <button type="button" className="mono" data-year="2023">2023–25</button>
+            <button type="button" className="mono" data-year="2026">2026</button>
+          </nav>
+        </section>
+      </main>
+      <JourneyEffects />
+    </>
+  );
+}

@@ -1,0 +1,61 @@
+/* Default layout is a plain vertical timeline (no JavaScript, reduced motion, very short screens).
+   .is-horizontal turns it into the pinned sideways one. */
+.trail { position: relative; overflow: clip; }
+.track { position: relative; width: min(100% - 2 * var(--gutter), 1320px); margin-inline: auto; padding-block: 8rem 5rem; }
+.wire, .year-nav { display: none; }
+.node { display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); border: 2px solid var(--orange); transition: background-color .3s, box-shadow .3s; }
+.node.is-lit { background: var(--orange); box-shadow: 0 0 0 6px rgb(255 142 1 / .18), 0 0 22px 4px rgb(255 142 1 / .7); }
+
+.intro h1 { font-size: clamp(2.8rem, min(7vw, 12svh), 6.5rem); font-weight: 700; margin-bottom: 2rem; }
+.intro .before { max-width: 28rem; margin-top: 1.5rem; }
+.story p { max-width: 20rem; }
+.story h2.range { font-size: clamp(2.6rem, min(7vw, 11svh), 6rem); }
+.intro .hint { color: var(--grey); margin-top: 2rem; }
+
+.years { margin-top: 4rem; border-left: 1px solid var(--orange); }
+.year { position: relative; display: flex; flex-direction: column; gap: 1.25rem; padding: 0 0 4rem 2rem; }
+.year .node { position: absolute; left: -9px; top: 1.4rem; background: var(--orange); }
+.year .story { order: -1; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.story h2 { font-weight: 500; font-size: clamp(3.5rem, min(10vw, 15svh), 8.5rem); line-height: .95; letter-spacing: -.07em; }
+.photo { position: relative; display: grid; place-items: center; width: min(100%, 30rem); aspect-ratio: 3 / 2; overflow: hidden; color: var(--grey); text-align: center; padding: 1rem; border: 1px dashed rgb(244 241 234 / .3); border-radius: 18px; background: var(--navy); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.finale { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding-top: 2rem; }
+.finale .node { display: none; }
+.finale h2 { font-size: clamp(2.2rem, min(5.5vw, 9svh), 5rem); }
+.map { width: min(100%, 70rem, 108svh); aspect-ratio: 280 / 118; }
+.lit-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.25rem; font: 500 .8rem/1.6 var(--mono); color: var(--grey); }
+.lit-list li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: .45rem; border-radius: 50%; border: 1px solid var(--orange); }
+.lit-list li.is-lit { color: var(--warm); }
+.lit-list li.is-lit::before { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+
+/* ---------- Sideways mode ---------- */
+.is-horizontal { height: 100svh; touch-action: pan-y pinch-zoom; }
+.is-horizontal .track { display: flex; width: max-content; height: 100%; margin: 0; padding: 6rem 0 4.5rem; will-change: transform; }
+.is-horizontal .panel { flex: none; }
+.is-horizontal .intro { width: min(100vw, 56rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-inline: var(--gutter); }
+.is-horizontal .seed { align-self: flex-end; }
+.is-horizontal .years { display: flex; margin: 0; border: 0; }
+.is-horizontal .year { width: min(32rem, 82vw); height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) 4.5rem minmax(0, 1fr); gap: 0; padding: 0 clamp(1rem, 2.5vw, 2.5rem); }
+.is-horizontal .year .node { position: static; grid-row: 2; align-self: center; justify-self: start; background: var(--ink); }
+.is-horizontal .year .node.is-lit { background: var(--orange); }
+.is-horizontal .photo { grid-row: 1; align-self: end; width: auto; height: min(100%, 17rem, 54vw); max-width: 100%; }
+.is-horizontal .story { grid-row: 3; order: 0; align-self: start; }
+/* Every second year flips, so the line weaves between photo and number */
+.is-horizontal .year:nth-child(even) .photo { grid-row: 3; align-self: start; }
+.is-horizontal .year:nth-child(even) .story { grid-row: 1; align-self: end; }
+.is-horizontal .year:nth-child(odd) .node { transform: translateY(-1.25rem); }
+.is-horizontal .year:nth-child(even) .node { transform: translateY(1.25rem); }
+.is-horizontal .finale { position: relative; width: 100vw; height: 100%; justify-content: center; gap: clamp(.75rem, 2.5svh, 1.75rem); padding: 0 var(--gutter); }
+.is-horizontal .finale .node { display: block; visibility: hidden; position: absolute; left: 0; top: calc(50% - 8px); }
+
+.is-horizontal .wire { display: block; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; overflow: visible; }
+.wire-dim path { stroke: rgb(244 241 234 / .16); stroke-width: 1; }
+.wire-lit { filter: drop-shadow(0 0 4px var(--orange)) drop-shadow(0 0 12px var(--pink)); }
+.wire-lit path { stroke: var(--orange); stroke-width: 2; }
+
+.is-horizontal .year-nav { display: flex; position: absolute; bottom: 1rem; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 1rem); overflow-x: auto; gap: .15rem; padding: .3rem; background: rgb(11 15 14 / .88); border: 1px solid rgb(244 241 234 / .14); border-radius: 99px; }
+.year-nav button { flex: none; font-size: .8rem; padding: .35rem .7rem; border-radius: 99px; color: var(--grey); }
+.year-nav button:hover { color: var(--warm); }
+.year-nav button[aria-current='true'] { background: var(--orange); color: var(--ink); }
+@media (max-width: 560px) { .year-nav button { padding: .35rem .3rem; font-size: .7rem; } }
