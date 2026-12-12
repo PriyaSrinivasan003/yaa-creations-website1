@@ -23,6 +23,15 @@ const COMPANY = [
   ['/careers', 'Careers'],
 ];
 
+// Replace each url with the company's own profile link.
+const SOCIALS = [
+  ['Instagram', 'https://www.instagram.com/', <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" /></>],
+  ['LinkedIn', 'https://www.linkedin.com/', <><path d="M4 9.5h3.5V20H4zM13 20v-6a2.5 2.5 0 0 1 5 0v6M13 9.5h3.2v1.6" /><circle cx="5.7" cy="5.2" r="1.6" fill="currentColor" stroke="none" /></>],
+  ['Facebook', 'https://www.facebook.com/', <path d="M14 21v-8h2.8l.5-3.3H14V7.6c0-1 .5-1.6 1.7-1.6h1.7V3.2C17 3.1 16 3 15 3c-2.5 0-4 1.5-4 4.1v2.6H8.2V13H11v8z" />],
+  ['YouTube', 'https://www.youtube.com/', <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none" /></>],
+  ['X', 'https://x.com/', <path d="M4 4l16 16M20 4L4 20" />],
+];
+
 // Far to near. Each layer moves at its own speed, which gives the scene its depth.
 const LAYERS = ['far', 'hills', 'fields', 'front'];
 
@@ -93,6 +102,15 @@ export default function Footer() {
               <a className="pill pill-solid" href="https://wa.me/919080185828" target="_blank" rel="noopener">WhatsApp us</a>
               <Link className="pill" href="/contact">Book a Demo</Link>
             </div>
+            <ul className="footer-social" aria-label="Social media">
+              {SOCIALS.map(([name, href, icon]) => (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noopener" aria-label={`${name} (opens in a new tab)`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <nav className="footer-col" aria-label="Products">
             <h2>Products</h2>

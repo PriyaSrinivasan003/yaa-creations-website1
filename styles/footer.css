@@ -90,3 +90,8 @@
   .footer-col a { padding-block: .22rem; }
   .footer-scene { height: calc(var(--art) + 2.5rem); }
 }
+
+.footer-social { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; list-style: none; padding: 0; }
+.footer-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink); border-radius: 50%; transition: background-color .25s, color .25s; }
+.footer-social a:hover, .footer-social a:focus-visible { background: var(--ink); color: var(--warm); }
+.footer-social svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

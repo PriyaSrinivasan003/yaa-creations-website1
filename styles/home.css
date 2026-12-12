@@ -188,10 +188,10 @@
 .script em { margin-top: .4em; padding: .55em; border-radius: 2em; background: var(--orange); color: var(--ink); font-style: normal; font-weight: 700; text-align: center; }
 
 .h-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-block: clamp(4rem, 7vw, 6rem); }
-.h-more a { display: block; padding: 1.75rem; text-decoration: none; transition: translate .25s, border-color .25s; }
-.h-more a:hover { translate: 0 -4px; border-color: rgb(255 142 1 / .45); }
+.h-more article { padding: 1.75rem; transition: translate .25s, border-color .25s; }
+.h-more article:hover { translate: 0 -4px; border-color: rgb(255 142 1 / .45); }
 .h-more svg { width: 5rem; height: 5rem; margin-bottom: 2.5rem; fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; transition: stroke .3s, filter .3s; }
-.h-more a:hover svg { stroke: var(--orange); filter: drop-shadow(0 0 8px var(--orange)); }
+.h-more article:hover svg { stroke: var(--orange); filter: drop-shadow(0 0 8px var(--orange)); }
 .h-more h3 { font-size: 1.9rem; margin: .35rem 0 .4rem; }
 @media (max-width: 760px) { .h-more { grid-template-columns: 1fr; } .h-more svg { margin-bottom: 1.25rem; } }
 
@@ -292,3 +292,7 @@
 @media (prefers-reduced-motion: reduce) {
   .flow .pulse { display: none; }
 }
+
+.show-intro { margin: -1rem 0 1.5rem; max-width: 34rem; }
+.show-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.h-more .show-links { margin-top: 1rem; flex-direction: column; gap: 0; }

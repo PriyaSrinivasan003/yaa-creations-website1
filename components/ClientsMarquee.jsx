@@ -2,7 +2,13 @@
 
 import { useState } from 'react';
 
-const CLIENTS = ['Client logo 01', 'Client logo 02', 'Client logo 03', 'Client logo 04', 'Client logo 05', 'Client logo 06'];
+const CLIENTS = [
+  ['Sathyabama Institute of Science and Technology', '/clients/sathyabama.png'],
+  ['Bells n Rings Matrimony & Wedding Planners', '/clients/bells-n-rings.png'],
+  ['Polyhills FR-PVC Insulated Wires & Cables', '/clients/polyhills.png'],
+];
+// Few logos, so repeat them to fill wide screens; two halves keep the loop seamless.
+const HALF = [...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS];
 
 export default function ClientsMarquee() {
   const [paused, setPaused] = useState(false);
@@ -19,8 +25,10 @@ export default function ClientsMarquee() {
         <ul className="marquee-track">
           {/* Two copies make the loop seamless; the second is hidden from screen readers. */}
           {[0, 1].flatMap((copy) =>
-            CLIENTS.map((name) => (
-              <li key={`${copy}-${name}`} aria-hidden={copy ? true : undefined}>{name}</li>
+            HALF.map(([name, src], i) => (
+              <li key={`${copy}-${i}`} aria-hidden={copy || i >= CLIENTS.length ? true : undefined}>
+                <img src={src} alt={copy || i >= CLIENTS.length ? '' : name} loading="lazy" />
+              </li>
             )),
           )}
         </ul>
