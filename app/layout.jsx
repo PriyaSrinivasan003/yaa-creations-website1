@@ -10,6 +10,7 @@ import '@/styles/contact.css';
 import '@/styles/gallery.css';
 import '@/styles/home.css';
 import '@/styles/news.css';
+import '@/styles/products.css';
 import '@/styles/polish.css';
 import SiteEffects from '@/components/SiteEffects';
 import Header from '@/components/Header';

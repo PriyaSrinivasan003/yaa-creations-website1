@@ -1,10 +1,6 @@
 // Home products: two full-screen chapters that follow the scroll, then three more.
-// The DocMotez screens are illustrative interfaces, not real screenshots; they carry no real data.
+// The DocMotez screens are our own App Store screenshots, with demo data.
 import Link from 'next/link';
-
-const Check = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>
-);
 
 // A real picture of the product. The view leans towards the device that matches each chapter.
 const Devices = () => (
@@ -12,47 +8,28 @@ const Devices = () => (
     alt="YaaConnect on a phone, a laptop and a tablet, showing the dashboard, salary slips and attendance reports" />
 );
 
-function Phone() {
-  return (
-    <div className="phone" role="img" aria-label="Illustrative DocMotez screens: appointments, patient record, and video consultation">
-      <div className="screens">
-        <div className="screen is-active app">
-          <div className="app-main">
-            <h5>Appointments</h5>
-            {[['10:00', 'Patient A'], ['10:30', 'Patient B'], ['11:00', 'Patient C'], ['11:30', 'Patient D']].map(([time, who], i) => (
-              <p key={time} className={i === 1 ? 'slot-row on' : 'slot-row'}><span className="mono">{time}</span>{who}</p>
-            ))}
-            <p className="toast"><Check />Reminder sent to Patient B</p>
-          </div>
+// One real screen per chapter: the doctor's home, the patient's vitals, a video appointment.
+const SCREENS = [
+  ['/apps/docmotez-doctor/2.webp', 'DocMotez Doctor home with appointment counts'],
+  ['/apps/docmotez-patient/4.webp', 'DocMotez Patient vitals record'],
+  ['/apps/docmotez-doctor/3.webp', 'DocMotez Doctor upcoming video appointment'],
+];
+
+const Phone = () => (
+  <div className="phone">
+    <div className="screens">
+      {SCREENS.map(([src, alt], i) => (
+        <div key={src} className={i ? 'screen' : 'screen is-active'}>
+          <img src={src} width="508" height="1100" alt={alt} loading="lazy" />
         </div>
-        <div className="screen app">
-          <div className="app-main">
-            <h5>Patient record</h5>
-            <div className="who"><i /><span><b>Patient B</b>Follow-up visit</span></div>
-            {[['History', 'Visits and notes'], ['Pharmacy', 'Medicines issued'], ['Billing', 'Invoices and payments']].map(([name, text]) => (
-              <p key={name} className="app-card line-item"><b>{name}</b><span>{text}</span></p>
-            ))}
-          </div>
-        </div>
-        <div className="screen app">
-          <div className="app-main">
-            <h5>Video consultation</h5>
-            <div className="video"><i /><u /></div>
-            <div className="app-card script">
-              <b>E-prescription</b>
-              <span /><span /><span />
-              <em>Share with patient</em>
-            </div>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
-  );
-}
+  </div>
+);
 
 const SHOWS = [
   {
-    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Devices, real: true,
+    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Devices,
     href: 'https://yaaconnect.com/',
     chapters: [
       ['Attendance you can trust', 'Face liveness and geo-fenced check-in, for startups, small businesses and enterprises.'],
@@ -93,12 +70,12 @@ export default function Products() {
         <h2 id="products-title">Five products of our own. <span>Made for clinics, HR teams, turfs and everyday life.</span></h2>
       </header>
 
-      {SHOWS.map(({ id, tone, name, kind, Device, real, href, chapters }) => (
+      {SHOWS.map(({ id, tone, name, kind, Device, href, chapters }) => (
         <article key={id} className={`show show-${tone}`} aria-labelledby={`show-${id}`}>
           <div className="show-pin">
             <div className="wrap show-grid">
               <div className="show-text">
-                <h3 id={`show-${id}`}>{name}</h3>
+                <h3 id={`show-${id}`}>{id === 'yaaconnect' ? <>Yaa<span>Connect</span></> : name}</h3>
                 <p className="show-kind">{kind}</p>
                 <ol className="chapters">
                   {chapters.map(([title, text], i) => (
@@ -112,7 +89,6 @@ export default function Products() {
               </div>
               <div className="show-device">
                 <Device />
-                {!real && <p><span className="ph">Illustrative interface</span></p>}
               </div>
             </div>
           </div>

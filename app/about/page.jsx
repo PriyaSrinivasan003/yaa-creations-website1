@@ -10,12 +10,14 @@ export default function AboutPage() {
   return (
     <>
       <main id="main">
+        <div className="about-hero">
         <section className="wrap page-hero">
           <p className="eyebrow">About us</p>
           <h1>Two laptops, then a <span className="accent">team.</span></h1>
           <p className="lede">What began in 2019 with two laptops is now a team of more than 25 people. From Namakkal district, we build web, mobile and AI solutions for clients in India and overseas. We are small enough to work like a family and ambitious enough to compete with much larger firms.</p>
           <Link className="btn btn-line" href="/journey">See Our Journey</Link>
         </section>
+        </div>
         <section className="counters light" aria-label="Yaa Creations in numbers">
           <dl className="wrap counter-grid">
             <div>

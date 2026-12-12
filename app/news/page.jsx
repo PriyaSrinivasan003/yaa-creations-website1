@@ -33,6 +33,18 @@ const COVERAGE = [
   },
 ];
 
+// Instagram posts about us. To add one, copy its reel id from the link and fill in the rest.
+const REELS = [
+  {
+    id: 'Df4vlLvwZzu',
+    account: 'wowtamofficial',
+    date: '18 November 2026',
+    caption: 'Social Media மூலம் வளர்ந்த பிசினஸ்!',
+    meaning: 'A business that grew through social media!',
+    about: 'An interview with Eswaran Arumugam of Yaa Creations.',
+  },
+];
+
 const FACTS = [
   ['2019', 'Company founded'],
   ['2', 'Laptops at the start'],
@@ -122,6 +134,24 @@ export default function NewsPage() {
                 </article>
               ))}
             </div>
+          </section>
+
+          <section aria-labelledby="reels-title">
+            <h2 id="reels-title" className="band">On Instagram</h2>
+            {REELS.map(({ id, account, date, caption, meaning, about }) => (
+              <article key={id} className="reel">
+                {/* Instagram's own player, so the video stays with its creator */}
+                <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={`Instagram reel by ${account}`} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
+                <div className="reel-text">
+                  <p className="pub">@{account}</p>
+                  <p className="mono when">{date}</p>
+                  <h3 lang="ta">{caption}</h3>
+                  <p className="meaning">“{meaning}”</p>
+                  <p>{about}</p>
+                  <a className="btn reel-link" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener">Watch on Instagram<span className="sr-only"> (opens in a new tab)</span></a>
+                </div>
+              </article>
+            ))}
           </section>
 
           <section aria-labelledby="also-title">

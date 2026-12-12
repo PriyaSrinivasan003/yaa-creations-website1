@@ -54,6 +54,21 @@
 .stories article:hover, .stories article:focus-within { background: var(--ink); color: var(--warm); }
 .stories article:hover .more, .stories article:focus-within .more { color: var(--orange); }
 
+/* Instagram: the reel beside its story */
+.reel { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: 1.75rem; border-bottom: 1px solid var(--ink); }
+.reel iframe { display: block; width: 100%; height: 42rem; border: 1px solid rgb(11 15 14 / .25); border-radius: 16px; background: #fff; box-shadow: 0 30px 50px -30px rgb(11 15 14 / .6); }
+.reel-text { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; max-width: 34rem; }
+.reel .pub { align-self: stretch; padding-bottom: .5rem; border-bottom: 1px solid var(--ink); font: 700 1.25rem var(--display); }
+.reel .when { font-size: .78rem; color: var(--grey-dark); }
+.reel h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.35; letter-spacing: 0; }
+.reel .meaning { font-size: 1.15rem; font-style: italic; color: var(--pink-dark); }
+.reel-link { margin-top: .75rem; background: var(--ink); color: var(--warm); }
+.reel-link:hover { background: var(--pink-dark); }
+@media (max-width: 760px) {
+  .reel { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .reel iframe { max-width: 22rem; height: 41rem; }
+}
+
 .also-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
 .also-list li { padding: .85rem .5rem; border-bottom: 1px solid rgb(11 15 14 / .2); text-align: center; font: 600 1.05rem var(--display); }
 
