@@ -16,7 +16,7 @@ Host it anywhere that runs Next.js (for example Vercel, or your own Node server)
 - `lib/`: globe, journey map and shared motion helpers.
 - `styles/`: colours and fonts are variables at the top of `main.css`.
 - `public/`: `logo.svg` and `mark.svg` are traced from `logo-original.png`. Service illustrations are in `public/services/`.
-- Life at Yaa gallery (`components/MemoryWall.jsx`): to use a real photo, put it in `public/life/` and add `photo` to its entry.
+- Life at Yaa gallery (`components/LifeGallery.jsx`): to use a real photo, put it in `public/life/` and add `photo` to its entry.
 - Footer landscape: four drawn layers in `public/footer/`.
 - Contact chat (`components/ContactChat.jsx`): there is no server. Answers open in WhatsApp or the email app and the visitor presses send. Budget ranges are in the same file.
 - `_vite-backup/`: the earlier non-Next.js version. Delete it once you are happy.
@@ -25,9 +25,9 @@ Host it anywhere that runs Next.js (for example Vercel, or your own Node server)
 
 Search for `className="ph"` and `Client logo`.
 
-- [ ] Photos: CEO, Journey years (`public/journey/`), Life at Yaa moments (`components/MemoryWall.jsx`)
+- [ ] Photos: CEO, Journey years (`public/journey/`), Life at Yaa moments (`components/LifeGallery.jsx`)
 - [ ] Real product screenshots (Home and Products)
-- [ ] Client logos, with permission (`components/ClientsMarquee.jsx`)
+- [ ] Client logos, with permission (`components/Clients.jsx`)
 - [ ] Confirm the budget ranges in the contact chat
 - [ ] Office street address (the Contact map shows Rasipuram town)
 - [ ] Check +91 90801 85828 receives WhatsApp messages

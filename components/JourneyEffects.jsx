@@ -12,10 +12,11 @@ export default function JourneyEffects() {
     const track = trail.querySelector('.track');
     const map = createMap(trail.querySelector('.map'), trail.querySelectorAll('.lit-list li'));
 
-    // Sideways when motion is welcome and the screen is tall enough; otherwise a vertical list.
+    // Sideways when motion is welcome and the screen is wide and tall enough; phones get the vertical list,
+    // where every year can be read in full.
     const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px)', () => {
+    mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 700px)', () => {
       trail.classList.add('is-horizontal');
 
       const years = [...trail.querySelectorAll('.year')];
@@ -131,7 +132,7 @@ export default function JourneyEffects() {
     });
 
     // Vertical mode: show the finished map.
-    mm.add('(prefers-reduced-motion: reduce), (max-height: 559px)', () => {
+    mm.add('(prefers-reduced-motion: reduce), (max-height: 559px), (max-width: 699px)', () => {
       map.draw(1);
     });
 

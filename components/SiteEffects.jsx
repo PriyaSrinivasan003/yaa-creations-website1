@@ -27,7 +27,9 @@ export default function SiteEffects() {
     motion.addEventListener('change', reload);
     if (motion.matches) return () => motion.removeEventListener('change', reload);
 
-    const lenis = new Lenis({ lerp: 0.11 });
+    // Wheel and trackpad scrolling is eased; touch keeps the device's own native scrolling.
+    // Nested scroll areas (chat log, screenshot rails, product tabs) scroll on their own.
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, allowNestedScroll: true });
     const raf = (t) => lenis.raf(t * 1000);
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(raf);
@@ -152,10 +154,16 @@ export default function SiteEffects() {
       doc.classList.add('has-cursor');
       gsap.set([dot, ring], { opacity: 1 });
       dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
-      ring.classList.toggle('is-hover', !!e.target.closest('a, button, .tilt'));
+      const target = e.target.closest ? e.target : null;
+      const drag = !!target?.closest('[data-cursor="drag"]');
+      ring.classList.toggle('is-drag', drag);
+      dot.classList.toggle('is-drag', drag);
+      ring.classList.toggle('is-hover', !drag && !!target?.closest('a, button, .tilt'));
     }, { signal });
     addEventListener('pointerover', (e) => e.target.tagName === 'IFRAME' && gsap.set([dot, ring], { opacity: 0 }), { signal });
-    doc.addEventListener('pointerleave', () => gsap.set([dot, ring], { opacity: 0 }), { signal });
+    // Hide only when the mouse really leaves the window (no element it moved to), not on every edge it crosses.
+    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) gsap.set([dot, ring], { opacity: 0 }); }, { signal });
+    addEventListener('blur', () => gsap.set([dot, ring], { opacity: 0 }), { signal });
     return () => events.abort();
   }, []);
 
@@ -184,7 +192,7 @@ export default function SiteEffects() {
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting));
     });
-    document.querySelectorAll('.marquee-track, .flight, .flow, .bars, .qr').forEach((el) => watch.observe(el));
+    document.querySelectorAll('.flight, .flow, .gv-qr').forEach((el) => watch.observe(el));
     return () => watch.disconnect();
   }, [pathname]);
 

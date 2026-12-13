@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import CeoSection from '@/components/CeoSection';
+import LiteEmbed from '@/components/LiteEmbed';
+import { GovCards } from '@/components/home/PublicWork';
 import Counters from '@/components/Counters';
 
 export const metadata = {
@@ -67,7 +69,7 @@ export default function AboutPage() {
               <h2 id="watch-title">Hear it from the founder.</h2>
             </header>
             <p className="lede">How a small team in Namakkal district came to serve clients across the world.</p>
-            <iframe src="https://www.youtube-nocookie.com/embed/eGi2Mj1xJn8" title="Yaa Creations interview" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+            <LiteEmbed className="film" src="https://www.youtube-nocookie.com/embed/eGi2Mj1xJn8?autoplay=1" title="Yaa Creations interview" poster="https://i.ytimg.com/vi/eGi2Mj1xJn8/hqdefault.jpg" label="Play the interview" />
             <p className="actions">
               <a className="btn btn-line" href="https://youtu.be/eGi2Mj1xJn8" target="_blank" rel="noopener">Watch on YouTube</a>
               <a className="btn btn-line" href="https://www.instagram.com/reel/Df4vlLvwZzu/" target="_blank" rel="noopener">Watch the reel on Instagram</a>
@@ -76,20 +78,31 @@ export default function AboutPage() {
         </section>
         <section className="section industries" aria-labelledby="industries-title">
           <div className="wrap">
-            <header className="section-head industries-head">
-              <h2 id="industries-title">Industries We Serve</h2>
-              <i className="bar" aria-hidden="true" />
+            <header className="industries-head">
+              <div>
+                <p className="eyebrow">Who we build for</p>
+                <h2 id="industries-title">Industries We Serve</h2>
+              </div>
+              <p>From hospitals to classrooms, we build software around how each industry already works.</p>
             </header>
             <ul className="industry-grid">
-              {INDUSTRIES.map(([name, text, icon]) => (
-                <li key={name}>
-                  <span className="ring"><svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}>{icon}</svg></span>
-                  <div>
-                    <h3>{name}</h3>
-                    <p>{text}</p>
+              {INDUSTRIES.map(([name, text, icon], i) => (
+                <li key={name} className="industry">
+                  <div className="industry-top">
+                    <span className="industry-icon"><svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}>{icon}</svg></span>
+                    <span className="industry-num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   </div>
+                  <h3>{name}</h3>
+                  <ul className="industry-tags">
+                    {text.split(', ').map((t) => <li key={t}>{t}</li>)}
+                  </ul>
                 </li>
               ))}
+              <li className="industry industry-cta">
+                <h3>Don’t see your industry?</h3>
+                <p>Tell us how your work runs and we will shape the software around it.</p>
+                <Link className="btn btn-solid btn-small" href="/contact">Talk to us</Link>
+              </li>
             </ul>
           </div>
         </section>
@@ -99,16 +112,7 @@ export default function AboutPage() {
               <p className="eyebrow">Public sector work</p>
               <h2 id="public-title">Built for public service</h2>
             </header>
-            <div className="duo">
-              <article>
-                <h3>Tiruppur Municipal Corporation</h3>
-                <p>A survey system for Class 10 and 12 students in government schools, capturing learning difficulties and plans after school.</p>
-              </article>
-              <article>
-                <h3>Salem Medical College Hospital</h3>
-                <p>QR identity cards for patient attendants, recording who enters and when, to improve hospital security.</p>
-              </article>
-            </div>
+            <GovCards />
           </div>
         </section>
         <section className="section cta-band">

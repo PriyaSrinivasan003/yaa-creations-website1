@@ -105,7 +105,7 @@ export default function Hero() {
         <p className="h-lede" data-rise>Yaa Creations builds AI-powered products and custom software for healthcare, HR, sports, lifestyle and business.</p>
         <div className="actions" data-rise>
           <Link className="btn btn-solid" href="/contact">Book a Demo</Link>
-          <a className="btn btn-line" href="#journey">See Our Journey</a>
+          <Link className="btn btn-line" href="/journey">See Our Journey</Link>
         </div>
       </div>
 

@@ -5,7 +5,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* Buttons and cards answer the press */
 .btn, .pill, .choice { transition: background-color .2s, color .2s, border-color .2s, scale .12s ease-out; }
 .btn:active, .pill:active, .choice:active, .viewer-bar button:active { scale: .96; }
-.whatsapp:active, .reach-item:active, .h-more a:active { scale: .98; }
+.whatsapp:active, .reach-item:active, .hp-btn:active { scale: .98; }
 
 /* A hairline keeps photo edges from melting into the background */
 .picture img, .lead figure img { outline: 1px solid rgb(0 0 0 / .12); outline-offset: -1px; }
@@ -19,3 +19,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .footer-col a { padding-block: .45rem; }
   .to-top, .road a { display: inline-block; padding-block: .55rem; }
 }
+
+/* Video previews keep their centred layout inside the About and News frames */
+.watch .lite, .reel .lite { display: grid; }
+.reel .lite { border-color: transparent; background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / .18), transparent 50%), linear-gradient(160deg, #5b2a86, #c13584 50%, #f77737); }
+.reel .lite::after { display: none; }

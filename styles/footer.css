@@ -1,6 +1,6 @@
 /* A sheet of drawing paper: dashed guide lines, quiet link columns, an ink landscape with depth. */
 .site-footer { padding: clamp(.5rem, 1.2vw, 1rem); background: var(--ink); }
-.footer-card { position: relative; overflow: clip; border-radius: clamp(14px, 1.6vw, 24px); background: var(--warm); color: var(--ink); }
+.footer-card { position: relative; overflow: hidden; overflow: clip; border-radius: clamp(14px, 1.6vw, 24px); background: var(--warm); color: var(--ink); }
 .footer-card a:focus-visible { outline-color: var(--pink-dark); }
 
 /* Guide lines */
@@ -38,12 +38,12 @@
 .footer-reach p { margin-top: .35rem; color: var(--grey-dark); font-size: .85rem; line-height: 1.5; }
 
 /* The landscape */
-.footer-scene { --p: 0; --mx: 0; position: relative; --art: calc(max(100vw - 2rem, 940px) * .25); height: var(--art); overflow: clip; }
+.footer-scene { --p: 0; --mx: 0; position: relative; --art: calc(max(100vw - 2rem, 940px) * .25); height: var(--art); overflow: hidden; overflow: clip; }
 .footer-big { position: absolute; z-index: 1; top: .6rem; left: 1rem; right: 1rem; text-align: center; font: 600 clamp(1.6rem, 3vw, 2.9rem)/1.1 var(--display); text-wrap: balance; opacity: 0; translate: 0 24px; transition: opacity .9s .3s, translate .9s .3s; }
 .footer-big span { color: var(--pink-dark); }
 .is-seen .footer-big, html:not(.js) .footer-big { opacity: 1; translate: none; }
 
-.art { position: absolute; bottom: 0; left: 50%; width: max(100%, 940px); aspect-ratio: 1600 / 400; translate: -50% 0; }
+.footer-scene .art { position: absolute; bottom: 0; left: 50%; width: max(100%, 940px); aspect-ratio: 1600 / 400; translate: -50% 0; }
 .layer { position: absolute; inset: 0; transform-origin: 50% 100%; translate: 0 3rem; transition: translate 1.5s cubic-bezier(.2, .7, .2, 1); }
 .is-seen .layer, html:not(.js) .layer { translate: none; }
 .layer img, .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -83,12 +83,17 @@
 .to-top:hover span { translate: 0 -4px; }
 
 @media (max-width: 900px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr 1.2fr; }
   .footer-grid > * { padding-top: 1.25rem; }
   .footer-grid > * + * { border-left: 0; }
-  .footer-brand, .footer-reach { grid-column: 1 / -1; }
+  .footer-brand { grid-column: 1 / -1; }
   .footer-col a { padding-block: .22rem; }
   .footer-scene { height: calc(var(--art) + 2.5rem); }
+}
+/* Phones: links in two columns, contact details full width */
+@media (max-width: 599px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-reach { grid-column: 1 / -1; }
 }
 
 .footer-social { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; list-style: none; padding: 0; }

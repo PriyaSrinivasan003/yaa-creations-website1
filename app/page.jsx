@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Hero from '@/components/home/Hero';
 import Products from '@/components/home/Products';
 import TechStack from '@/components/TechStack';
-import ClientsMarquee from '@/components/ClientsMarquee';
+import Clients from '@/components/Clients';
+import PublicWork from '@/components/home/PublicWork';
 import HomeEffects from '@/components/HomeEffects';
 
 export const metadata = {
@@ -19,13 +20,6 @@ const SERVICES = [
   ['uiux', 'UI/UX Design', 'Clear screens designed around real users.'],
   ['support', 'Maintenance & Support', 'Keep your software secure and up to date.'],
   ['staff', 'Staff Augmentation', 'Add our developers to your team.'],
-];
-
-const TIMELINE = [
-  ['2019', 'Yaa Creations is founded, with two laptops.'],
-  ['2022', 'The team grows to 7.'],
-  ['2023–25', 'The team passes 20 and work reaches overseas clients.'],
-  ['2026', 'Five products and seven countries.'],
 ];
 
 const PRESS = [
@@ -109,67 +103,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Journey */}
-        <section className="h-section h-journey" id="journey" aria-labelledby="journey-title">
-          <div className="wrap">
-            <header className="h-head">
-              <h2 id="journey-title">From one town, outward. <span>Seven years on one line.</span></h2>
-              <Link className="h-link" href="/journey">Read the full journey <span aria-hidden="true">→</span></Link>
-            </header>
-            <div className="h-timeline">
-              <div className="h-timeline-line" aria-hidden="true" />
-              <ol>
-                {TIMELINE.map(([year, text]) => (
-                  <li key={year}>
-                    <time className="mono">{year}</time>
-                    <p>{text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
+        <PublicWork />
 
-        {/* Public sector work, with clients underneath */}
-        <section className="h-section h-public" aria-labelledby="public-title">
-          <div className="wrap">
-            <header className="h-head">
-              <h2 id="public-title">Built for public service. <span>Work for a city corporation and a government hospital.</span></h2>
-            </header>
-            <div className="h-duo">
-              <article className="h-card">
-                <div className="visual survey" aria-hidden="true">
-                  <div className="sheet">
-                    <b>Student survey</b>
-                    <p><i className="on" />Learning difficulties</p>
-                    <p><i className="on" />Plans after school</p>
-                    <p><i />Submit</p>
-                  </div>
-                  <div className="bars"><i /><i /><i /><i /><i /></div>
-                </div>
-                <h3>Tiruppur Municipal Corporation</h3>
-                <p>A survey system for Class 10 and 12 students in government schools, capturing learning difficulties and plans after school.</p>
-              </article>
-              <article className="h-card">
-                <div className="visual pass" aria-hidden="true">
-                  <div className="badge">
-                    <b>Attendant pass</b>
-                    <div className="qr">
-                      <svg viewBox="0 0 21 21">
-                        <path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zM16 2v3h3V2zM0 14h7v7H0zM2 16v3h3v-3zM9 1h2v3H9zM12 3h1v4h-1zM8 6h3v2H8zM1 9h3v2H1zM5 8h2v4H5zM9 9h4v2H9zM15 9h2v3h-2zM19 8h2v4h-2zM8 12h2v3H8zM11 13h4v2h-4zM17 13h3v2h-3zM9 17h2v4H9zM13 16h2v3h-2zM16 18h5v2h-5zM18 16h3v1h-3z" fillRule="evenodd" />
-                      </svg>
-                      <i className="scan" />
-                    </div>
-                    <span>Entry recorded</span>
-                  </div>
-                </div>
-                <h3>Salem Medical College Hospital</h3>
-                <p>QR identity cards for patient attendants, recording who enters and when, to improve hospital security.</p>
-              </article>
-            </div>
-          </div>
-          <ClientsMarquee />
-        </section>
+        <Clients />
 
         {/* Press */}
         <section className="h-section h-press" aria-labelledby="press-title">
