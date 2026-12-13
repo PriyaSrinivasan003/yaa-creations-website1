@@ -29,8 +29,9 @@ const Phone = () => (
 
 const SHOWS = [
   {
-    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Devices,
-    href: 'https://yaaconnect.com/',
+    id: 'yaaconnect', tone: 'dark', name: 'YaaConnect', kind: 'HR software', Device: Laptop,
+    href: 'https://yaaconnect.com/', page: '/products#yaaconnect',
+    intro: 'An HR system for startups, small businesses and enterprises, with attendance, payroll and an HR Copilot.',
     chapters: [
       ['Attendance you can trust', 'Face liveness and geo-fenced check-in, for startups, small businesses and enterprises.'],
       ['From hiring to day one', 'Recruitment and onboarding, then leave, performance and compliance, with an HR Copilot.'],
@@ -39,7 +40,8 @@ const SHOWS = [
   },
   {
     id: 'docmotez', tone: 'paper', name: 'DocMotez', kind: 'Clinic software', Device: Phone,
-    href: 'https://www.docmotez.com/',
+    href: 'https://www.docmotez.com/', page: '/products#docmotez',
+    intro: 'A digital healthcare platform that connects patients, doctors and pharmacies.',
     chapters: [
       ['Appointments that remind', 'Patients, doctors and pharmacies connected, with AI-assisted scheduling and reminders.'],
       ['One record for each patient', 'Patient records, pharmacy management and billing in one place.'],
@@ -50,15 +52,15 @@ const SHOWS = [
 
 const MORE = [
   {
-    href: '/products#docdentq', kind: 'Dental', name: 'Doc DentQ', line: 'Your dental clinic on your phone',
+    page: '/products#docdentq', site: 'https://play.google.com/store/apps/details?id=com.docdentq', kind: 'Dental', name: 'Doc DentQ', line: 'A clinic management app for dentists, receptionists, nurses and pharmacists.', site_label: 'View on Google Play',
     art: <path d="M24 22c8-8 18-2 24-2s16-6 24 2c9 9 4 22 0 32-4 9-4 26-12 26-6 0-5-18-12-18s-6 18-12 18c-8 0-8-17-12-26-4-10-9-23 0-32z" />,
   },
   {
-    href: '/products#turfylock', kind: 'Sports', name: 'TurfyLock', line: 'Find your turf, lock your slot',
+    page: '/products#turfylock', site: 'https://turfylock.com/', kind: 'Sports', name: 'TurfyLock', line: 'Find a sports turf, see live slots and book instantly. Free for venue partners.',
     art: <path d="M8 18h80v60H8zM48 18v60M48 34a14 14 0 1 0 0 28 14 14 0 1 0 0-28M8 32h14v32H8M88 32H74v32h14" />,
   },
   {
-    href: '/products#aarudam', kind: 'Lifestyle', name: 'Aarudam AI', line: 'Ancient astrology meets AI',
+    page: '/products#aarudam', site: 'https://aarudamai.com/', kind: 'Lifestyle', name: 'Aarudam AI', line: 'Personalised astrology and numerology guidance, with birth charts and daily insights.',
     art: <path d="M48 8a40 40 0 1 0 0 80 40 40 0 1 0 0-80M48 22a26 26 0 1 0 0 52 26 26 0 1 0 0-52M48 8v14M48 74v14M8 48h14M74 48h14M20 20l10 10M66 66l10 10M76 20L66 30M30 66L20 76M48 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" />,
   },
 ];
@@ -70,13 +72,14 @@ export default function Products() {
         <h2 id="products-title">Five products of our own. <span>Made for clinics, HR teams, turfs and everyday life.</span></h2>
       </header>
 
-      {SHOWS.map(({ id, tone, name, kind, Device, href, chapters }) => (
+      {SHOWS.map(({ id, tone, name, kind, Device, href, page, intro, chapters }) => (
         <article key={id} className={`show show-${tone}`} aria-labelledby={`show-${id}`}>
           <div className="show-pin">
             <div className="wrap show-grid">
               <div className="show-text">
                 <h3 id={`show-${id}`}>{id === 'yaaconnect' ? <>Yaa<span>Connect</span></> : name}</h3>
                 <p className="show-kind">{kind}</p>
+                <p className="show-intro">{intro}</p>
                 <ol className="chapters">
                   {chapters.map(([title, text], i) => (
                     <li key={title} className={i ? 'chapter' : 'chapter is-active'}>
@@ -85,7 +88,10 @@ export default function Products() {
                     </li>
                   ))}
                 </ol>
-                <a className="h-link" href={href} target="_blank" rel="noopener">Visit {name} <span aria-hidden="true">→</span></a>
+                <div className="show-links">
+                  <a className="h-link" href={href} target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span className="sr-only"> of {name} (opens in a new tab)</span></a>
+                  <Link className="h-link" href={page}>Product page <span aria-hidden="true">→</span><span className="sr-only"> for {name}</span></Link>
+                </div>
               </div>
               <div className="show-device">
                 <Device />
@@ -97,12 +103,16 @@ export default function Products() {
 
       <div className="wrap h-more">
         {MORE.map((m) => (
-          <Link key={m.name} className="h-card" href={m.href}>
+          <article key={m.name} className="h-card">
             <svg viewBox="0 0 96 96" aria-hidden="true">{m.art}</svg>
             <span className="h-label">{m.kind}</span>
             <h3>{m.name}</h3>
             <p>{m.line}</p>
-          </Link>
+            <div className="show-links">
+              <a className="h-link" href={m.site} target="_blank" rel="noopener">{m.site_label || 'Visit website'} <span aria-hidden="true">→</span><span className="sr-only"> for {m.name} (opens in a new tab)</span></a>
+              <Link className="h-link" href={m.page}>Product page <span aria-hidden="true">→</span><span className="sr-only"> for {m.name}</span></Link>
+            </div>
+          </article>
         ))}
       </div>
     </section>

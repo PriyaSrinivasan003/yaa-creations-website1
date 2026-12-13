@@ -5,6 +5,18 @@ export const metadata = {
   description: "Tell us what to build. Chat with Yaa Creations, WhatsApp +91 90801 85828 or write to info@yaacreations.com.",
 };
 
+const REACH = [
+  ['Email', 'info@yaacreations.com', 'mailto:info@yaacreations.com', <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.500 7l8.500 6 8.500-6" /></>],
+  ['Call', '+91 90801 85828', 'tel:+919080185828', <path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />, true],
+  ['Careers', 'hr@yaacreations.com', 'mailto:hr@yaacreations.com', <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></>],
+];
+
+const STEPS = [
+  ['You tell us', 'Answer four short questions about what you want to build.'],
+  ['We reply', 'The team gets back to you on WhatsApp or email.'],
+  ['We plan together', 'We discuss your needs and suggest the right next step, such as a demo or a proposal.'],
+];
+
 export default function ContactPage() {
   return (
     <>
@@ -66,19 +78,29 @@ export default function ContactPage() {
             </a>
           </aside>
         </section>
+        <section className="wrap next-steps" aria-labelledby="steps-title">
+          <h2 id="steps-title" className="eyebrow">What happens next</h2>
+          <ol>
+            {STEPS.map(([title, text], i) => (
+              <li key={title}>
+                <span className="mono" aria-hidden="true">0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
         <section className="wrap map-block" aria-labelledby="map-title">
           <div className="map-head">
             <div>
               <p className="eyebrow">Where we are</p>
               <h2 id="map-title">Rasipuram, Tamil Nadu</h2>
-              <p>Namakkal district, India</p>
+              <p>3rd Floor, Kendy Plaza, TVS Street, V.Nagar, Namakkal – 637 408</p>
             </div>
-            <a className="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Rasipuram%2C+Tamil+Nadu" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a className="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Kendy+Plaza%2C+TVS+Street%2C+V.Nagar%2C+Rasipuram%2C+Namakkal+637408" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
-          <iframe title="Map of Rasipuram, Tamil Nadu" src="https://maps.google.com/maps?q=Rasipuram,+Tamil+Nadu&z=13&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-          <p>
-            <span className="ph">Placeholder: office street address (the map shows the town)</span>
-          </p>
+          <iframe title="Map of Rasipuram, Tamil Nadu" src="https://maps.google.com/maps?q=Kendy+Plaza,+TVS+Street,+V.Nagar,+Rasipuram,+Namakkal+637408&z=15&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <p>3rd Floor, Kendy Plaza, TVS Street, V.Nagar, Rasipuram, Namakkal – 637 408</p>
         </section>
       </main>
     </>
