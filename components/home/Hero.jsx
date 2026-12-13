@@ -37,11 +37,17 @@ export default function Hero() {
     const canvas = root.current.querySelector('canvas');
 
     // Three.js is loaded only here.
+    const boot = ({ createGlobe }) => {
+      if (!alive) return;
+      globe.current = createGlobe(canvas, root.current.querySelector('.globe-labels'), { reduced });
+      return whenReady().then(() => alive && globe.current.start());
+    };
+    // The 3D globe first; if the browser will not give us WebGL 2, draw the same globe in 2D.
     import('@/lib/globe')
-      .then(({ createGlobe }) => {
-        if (!alive) return;
-        globe.current = createGlobe(canvas, root.current.querySelector('.globe-labels'), { reduced });
-        return whenReady().then(() => alive && globe.current.start());
+      .then(boot)
+      .catch((err) => {
+        console.warn('3D globe unavailable, drawing the 2D globe instead:', err);
+        return import('@/lib/globe2d').then(boot);
       })
       .catch((err) => {
         console.warn('Globe unavailable:', err);

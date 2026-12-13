@@ -1,0 +1,196 @@
+{
+  "yaaconnect": [
+    {
+      "src": "/apps/yaaconnect/1.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Attendance, leave and payroll in one workspace"
+    },
+    {
+      "src": "/apps/yaaconnect/2.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Geo-fenced check-in with working hours and breaks"
+    },
+    {
+      "src": "/apps/yaaconnect/3.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Attendance history, day by day"
+    },
+    {
+      "src": "/apps/yaaconnect/4.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Applying for leave and seeing approvals"
+    },
+    {
+      "src": "/apps/yaaconnect/5.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Staff profile with department and reporting manager"
+    }
+  ],
+  "yaaconnectfr": [
+    {
+      "src": "/apps/yaaconnectfr/1.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Welcome screen for face-recognition attendance"
+    },
+    {
+      "src": "/apps/yaaconnectfr/2.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "One sign in for organisations, staff, kiosks and students"
+    },
+    {
+      "src": "/apps/yaaconnectfr/3.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Face check-in and check-out on a shared terminal"
+    }
+  ],
+  "docmotez-patient": [
+    {
+      "src": "/apps/docmotez-patient/1.webp",
+      "width": 506,
+      "height": 1100,
+      "alt": "Welcome screen of the patient app"
+    },
+    {
+      "src": "/apps/docmotez-patient/2.webp",
+      "width": 495,
+      "height": 1100,
+      "alt": "Patient home with consultations and health tools"
+    },
+    {
+      "src": "/apps/docmotez-patient/3.webp",
+      "width": 506,
+      "height": 1100,
+      "alt": "Appointment history with prescriptions"
+    },
+    {
+      "src": "/apps/docmotez-patient/4.webp",
+      "width": 506,
+      "height": 1100,
+      "alt": "Vitals record"
+    },
+    {
+      "src": "/apps/docmotez-patient/5.webp",
+      "width": 506,
+      "height": 1100,
+      "alt": "Adding blood pressure, pulse and other vitals"
+    }
+  ],
+  "docmotez-doctor": [
+    {
+      "src": "/apps/docmotez-doctor/1.webp",
+      "width": 508,
+      "height": 1100,
+      "alt": "Welcome screen of the doctor app"
+    },
+    {
+      "src": "/apps/docmotez-doctor/2.webp",
+      "width": 508,
+      "height": 1100,
+      "alt": "Doctor home with appointment counts"
+    },
+    {
+      "src": "/apps/docmotez-doctor/3.webp",
+      "width": 508,
+      "height": 1100,
+      "alt": "Upcoming video appointment"
+    },
+    {
+      "src": "/apps/docmotez-doctor/4.webp",
+      "width": 508,
+      "height": 1100,
+      "alt": "Completed appointments with prescription and referral"
+    },
+    {
+      "src": "/apps/docmotez-doctor/5.webp",
+      "width": 508,
+      "height": 1100,
+      "alt": "Doctor sign in"
+    }
+  ],
+  "aarudam": [
+    {
+      "src": "/apps/aarudam/1.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Vedic astrology guided by AI"
+    },
+    {
+      "src": "/apps/aarudam/2.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Available in Tamil and English"
+    },
+    {
+      "src": "/apps/aarudam/3.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Raasi and Nakshatra at a glance"
+    },
+    {
+      "src": "/apps/aarudam/4.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Daily horoscope with auspicious times"
+    },
+    {
+      "src": "/apps/aarudam/5.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Asking the AI astrologer a question"
+    }
+  ],
+  "docdentq": [
+    {
+      "src": "/apps/docdentq/1.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Next visit, records and dues at a glance"
+    },
+    {
+      "src": "/apps/docdentq/2.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Upcoming and past dental visits"
+    },
+    {
+      "src": "/apps/docdentq/3.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Visits for the whole family from one account"
+    },
+    {
+      "src": "/apps/docdentq/4.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Prescriptions with dose and timing"
+    }
+  ],
+  "turfylock": [
+    {
+      "src": "/apps/turfylock/1.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Football, cricket, badminton and tennis in one app"
+    },
+    {
+      "src": "/apps/turfylock/2.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Sign in with email or phone"
+    },
+    {
+      "src": "/apps/turfylock/3.webp",
+      "width": 619,
+      "height": 1100,
+      "alt": "Booking live slots at nearby venues"
+    }
+  ]
+}

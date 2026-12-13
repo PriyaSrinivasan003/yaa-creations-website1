@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CeoSection from '@/components/CeoSection';
 import Counters from '@/components/Counters';
 
 export const metadata = {
@@ -21,12 +22,14 @@ export default function AboutPage() {
   return (
     <>
       <main id="main">
+        <div className="about-hero">
         <section className="wrap page-hero">
           <p className="eyebrow">About us</p>
           <h1>Two laptops, then a <span className="accent">team.</span></h1>
           <p className="lede">What began in 2019 with two laptops is now a team of more than 25 people. From Namakkal district, we build web, mobile and AI solutions for clients in India and overseas. We are small enough to work like a family and ambitious enough to compete with much larger firms.</p>
           <Link className="btn btn-line" href="/journey">See Our Journey</Link>
         </section>
+        </div>
         <section className="counters light" aria-label="Yaa Creations in numbers">
           <dl className="wrap counter-grid">
             <div>
@@ -56,24 +59,7 @@ export default function AboutPage() {
             </div>
           </dl>
         </section>
-        <section className="section" aria-labelledby="ceo-title">
-          <div className="wrap split">
-            <figure className="slot portrait">
-              <span className="ph">Placeholder: photo of Eswaran Arumugam</span>
-            </figure>
-            <div className="prose">
-              <p className="eyebrow">Meet our CEO</p>
-              <h2 id="ceo-title">Eswaran Arumugam</h2>
-              <p className="role">Co-Founder and CEO</p>
-              <p>Eswaran comes from Pallipatti, a village in Namakkal district. He studied at a government school, went on to complete a B.Sc and MCA, and joined a Chennai software startup in 2011 on a salary of Rs 3,500. Over nine years he grew from Junior Software Developer to Technical Lead.</p>
-              <p>He started Yaa Creations with Rs 1 lakh from his brother and two laptops. Lockdowns, debt and an unpaid client nearly ended it. His family stood by him, new projects arrived, and the team grew year after year.</p>
-              <blockquote>
-                <p>World-class software does not have to come from a big city or a big company.</p>
-                <footer>His belief</footer>
-              </blockquote>
-            </div>
-          </div>
-        </section>
+        <CeoSection />
         <section className="section watch" aria-labelledby="watch-title">
           <div className="wrap">
             <header className="section-head">

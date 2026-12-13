@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Counters from '@/components/Counters';
+import TechList from '@/components/TechList';
 
 export const metadata = {
   title: "Services | Yaa Creations",
@@ -60,24 +61,7 @@ export default function ServicesPage() {
               <p className="eyebrow">Technology</p>
               <h2 id="tech-title">What we build with</h2>
             </header>
-            <ul className="tech">
-              <li>React</li>
-              <li>Angular</li>
-              <li>.NET</li>
-              <li>Node.js</li>
-              <li>React Native</li>
-              <li>Flutter</li>
-              <li>Python</li>
-              <li>Java</li>
-              <li>PHP</li>
-              <li>C#</li>
-              <li>MySQL</li>
-              <li>PostgreSQL</li>
-              <li>MongoDB</li>
-              <li>AWS</li>
-              <li>Azure</li>
-              <li>Google Cloud</li>
-            </ul>
+            <TechList />
           </div>
         </section>
         <section className="section cta-band">

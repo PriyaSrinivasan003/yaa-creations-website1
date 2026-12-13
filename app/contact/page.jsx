@@ -19,11 +19,25 @@ const STEPS = [
 export default function ContactPage() {
   return (
     <>
-      <main id="main">
+      <main id="main" className="contact-page light">
         <section className="wrap contact-hero">
-          <p className="eyebrow">Contact</p>
-          <h1>What should we build for <span className="accent">you?</span></h1>
-          <p className="contact-lead">Tell us about your project in four short questions, or reach the team directly by WhatsApp, email or phone. A real person reads every message.</p>
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h1>What should we build for <span className="accent">you?</span></h1>
+            <p className="lede">Answer four short questions, or reach us directly. We are in Rasipuram, Tamil Nadu.</p>
+          </div>
+          {/* A message leaving Rasipuram */}
+          <svg className="flight" viewBox="0 0 420 240" aria-hidden="true">
+            <circle className="sun" cx="318" cy="78" r="54" />
+            <path className="trail" d="M44 198C92 74 196 232 244 132S330 40 372 54" />
+            <circle className="pulse" cx="44" cy="198" r="8" />
+            <circle className="from" cx="44" cy="198" r="8" />
+            <text x="62" y="214">Rasipuram</text>
+            <g className="plane">
+              <path d="M-26 -17L28 0L-26 17L-14 0Z" />
+              <path className="fold" d="M-14 0H28" />
+            </g>
+          </svg>
         </section>
         <section className="wrap contact-layout" aria-label="Get in touch">
           <ContactChat />
@@ -37,28 +51,22 @@ export default function ContactPage() {
                 <span className="mono">+91 90801 85828</span>
               </span>
             </a>
-            <ul className="reach-list">
-              {REACH.map(([label, value, href, icon, mono]) => (
-                <li key={label}>
-                  <a className="reach-item" href={href}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
-                    <span><em>{label}</em><strong className={mono ? 'mono' : undefined}>{value}</strong></span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <address className="reach-item">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></svg>
-                  <span><em>Office</em><strong>3rd Floor, Kendy Plaza, TVS Street, V.Nagar, Rasipuram, Namakkal – 637 408</strong></span>
-                </address>
-              </li>
-              <li>
-                <address className="reach-item">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></svg>
-                  <span><em>Registered office</em><strong>No.108 Marutham Paradise Apartment, Urapakkam, Chennai – 603210</strong></span>
-                </address>
-              </li>
-            </ul>
+            {' '}
+            <a className="reach-item tone-mail" href="mailto:info@yaacreations.com">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg></i>
+              <span>
+                <span>Email</span>
+                <strong>info@yaacreations.com</strong>
+              </span>
+            </a>
+            {' '}
+            <a className="reach-item tone-call" href="tel:+919080185828">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg></i>
+              <span>
+                <span>Call</span>
+                <strong className="mono">+91 90801 85828</strong>
+              </span>
+            </a>
           </aside>
         </section>
         <section className="wrap next-steps" aria-labelledby="steps-title">

@@ -21,6 +21,7 @@ export default function HomeEffects() {
         const set = (index) => {
           if (index === current) return;
           current = index;
+          show.dataset.step = index;
           screens.forEach((s, i) => s.classList.toggle('is-active', i === index));
           chapters.forEach((c, i) => c.classList.toggle('is-active', i === index));
         };
