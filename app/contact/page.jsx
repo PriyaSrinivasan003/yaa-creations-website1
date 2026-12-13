@@ -8,7 +8,6 @@ export const metadata = {
 const REACH = [
   ['Email', 'info@yaacreations.com', 'mailto:info@yaacreations.com', <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.500 7l8.500 6 8.500-6" /></>],
   ['Call', '+91 90801 85828', 'tel:+919080185828', <path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />, true],
-  ['Careers', 'hr@yaacreations.com', 'mailto:hr@yaacreations.com', <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></>],
 ];
 
 const STEPS = [

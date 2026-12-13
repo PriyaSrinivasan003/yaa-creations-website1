@@ -203,3 +203,29 @@ blockquote footer { margin-top: .75rem; color: var(--grey); }
   .split, .product-row .split { grid-template-columns: 1fr; }
   .product-row.alt .prose { order: 0; }
 }
+
+/* ---------- Legal pages ---------- */
+.legal { max-width: 52rem; margin-inline: auto; padding-bottom: clamp(4rem, 8vw, 7rem); }
+.legal-body h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 2.5rem 0 .75rem; }
+.legal-body h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; color: var(--orange); }
+.legal-body p, .legal-body li, .legal-body address { line-height: 1.7; color: rgb(244 241 234 / .85); }
+.legal-body p { margin-bottom: .9rem; }
+.legal-body ul { padding-left: 1.25rem; margin-bottom: 1rem; list-style: disc; }
+.legal-body li { margin-bottom: .4rem; }
+.legal-body address { font-style: normal; }
+.legal-body a { text-decoration: underline; text-underline-offset: 3px; }
+.legal-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(244 241 234 / .18); font-weight: 700; }
+
+/* ---------- Industries ---------- */
+.industries { background: radial-gradient(ellipse at 85% 10%, rgb(14 90 140 / .35), transparent 55%), radial-gradient(ellipse at 10% 90%, rgb(14 60 120 / .3), transparent 50%), #020b1f; }
+.industries-head { text-align: center; }
+.industries-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.industries-head .bar { display: block; width: 7.5rem; height: 4px; margin: 1.25rem auto 0; border-radius: 4px; background: var(--orange); position: relative; }
+.industries-head .bar::before { content: ''; position: absolute; right: calc(100% + .4rem); top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--orange); box-shadow: -10px 0 var(--orange), -20px 0 var(--orange); }
+.industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: clamp(2rem, 4vw, 3.5rem) 2rem; list-style: none; padding: 0; margin: 0; }
+.industry-grid li { display: flex; align-items: flex-start; gap: 1.25rem; }
+.industry-grid .ring { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border: 2px solid var(--warm); border-radius: 50%; transition: background-color .3s, color .3s, transform .3s; }
+.industry-grid li:hover .ring { background: var(--warm); color: #020b1f; transform: scale(1.08); }
+.industry-grid svg { width: 1.7rem; height: 1.7rem; }
+.industry-grid h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.industry-grid p { color: rgb(244 241 234 / .85); line-height: 1.6; }

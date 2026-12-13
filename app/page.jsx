@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Hero from '@/components/home/Hero';
 import Products from '@/components/home/Products';
+import TechStack from '@/components/TechStack';
 import ClientsMarquee from '@/components/ClientsMarquee';
 import HomeEffects from '@/components/HomeEffects';
 
@@ -96,6 +97,17 @@ export default function HomePage() {
         </section>
 
         <Products />
+
+        {/* Tech stack */}
+        <section className="h-section h-tech" aria-labelledby="tech-title">
+          <div className="wrap">
+            <header className="h-head">
+              <h2 id="tech-title">What we build with. <span>Tools and platforms we use every day.</span></h2>
+              <Link className="h-link" href="/services">Services and technology <span aria-hidden="true">→</span></Link>
+            </header>
+            <TechStack />
+          </div>
+        </section>
 
         {/* Journey */}
         <section className="h-section h-journey" id="journey" aria-labelledby="journey-title">

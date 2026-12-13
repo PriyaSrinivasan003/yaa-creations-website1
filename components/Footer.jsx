@@ -20,7 +20,6 @@ const COMPANY = [
   ['/services', 'Services'],
   ['/news', 'News'],
   ['/life', 'Life at Yaa'],
-  ['/careers', 'Careers'],
 ];
 
 // Replace each url with the company's own profile link.
@@ -124,7 +123,6 @@ export default function Footer() {
             <h2>Reach us</h2>
             <a href="tel:+919080185828">+91 90801 85828</a>
             <a href="mailto:info@yaacreations.com">info@yaacreations.com</a>
-            <a href="mailto:hr@yaacreations.com">hr@yaacreations.com</a>
             <p>Rasipuram, Namakkal district,<br />Tamil Nadu, India</p>
           </div>
         </div>
@@ -164,6 +162,7 @@ export default function Footer() {
         <div className="footer-base">
           <span>© <span className="mono">2026</span> Yaa Creations. We Make IT Happen.</span>
           <span className="footer-clock" hidden={!time}>Time in Rasipuram <time className="mono">{time}</time> <abbr title="India Standard Time">IST</abbr></span>
+          <span className="footer-legal"><Link href="/privacy-policy">Privacy Policy</Link> <Link href="/terms-and-conditions">Terms and Conditions</Link></span>
           <a className="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

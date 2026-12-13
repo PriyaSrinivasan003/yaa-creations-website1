@@ -12,7 +12,6 @@ const LINKS = [
   ['/services', 'Services'],
   ['/news', 'News'],
   ['/life', 'Life at Yaa'],
-  ['/careers', 'Careers'],
   ['/contact', 'Contact'],
 ];
 

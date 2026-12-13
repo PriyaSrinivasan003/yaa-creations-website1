@@ -6,9 +6,10 @@ const CLIENTS = [
   ['Sathyabama Institute of Science and Technology', '/clients/sathyabama.png'],
   ['Bells n Rings Matrimony & Wedding Planners', '/clients/bells-n-rings.png'],
   ['Polyhills FR-PVC Insulated Wires & Cables', '/clients/polyhills.png'],
+  ['Aavin: Pure, Fresh & Healthy', '/clients/aavin.png'],
 ];
 // Few logos, so repeat them to fill wide screens; two halves keep the loop seamless.
-const HALF = [...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS];
+const HALF = [...CLIENTS, ...CLIENTS, ...CLIENTS];
 
 export default function ClientsMarquee() {
   const [paused, setPaused] = useState(false);

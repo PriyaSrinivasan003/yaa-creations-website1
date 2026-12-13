@@ -296,3 +296,28 @@
 .show-intro { margin: -1rem 0 1.5rem; max-width: 34rem; }
 .show-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .h-more .show-links { margin-top: 1rem; flex-direction: column; gap: 0; }
+
+/* ---------- Tech stack ---------- */
+.h-tech { overflow: hidden; }
+.techfx { position: relative; display: grid; gap: 1rem; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.techfx-toggle { display: block; margin: 1.25rem 0 0 auto; }
+.techfx-row { overflow: hidden; padding-block: .5rem; }
+.techfx-track { display: flex; width: max-content; gap: 1rem; list-style: none; padding: 0; margin: 0; animation: tech-left 45s linear infinite; }
+.techfx-row.rev .techfx-track { animation-name: tech-right; animation-duration: 55s; }
+.techfx-row:hover .techfx-track, .techfx-row:focus-within .techfx-track, .techfx-wrap.is-paused .techfx-track { animation-play-state: paused; }
+@keyframes tech-left { to { transform: translateX(-50%); } }
+@keyframes tech-right { from { transform: translateX(-50%); } to { transform: none; } }
+.techfx li { --x: 50%; --y: 50%; position: relative; flex: none; width: 10.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.6rem 1rem 1.3rem; border: 1px solid rgb(244 241 234 / .14); border-radius: 22px; background: radial-gradient(circle at var(--x) var(--y), rgb(255 142 1 / .28), transparent 9rem), rgb(244 241 234 / .04); overflow: hidden; transition: translate .3s, border-color .3s; }
+.techfx li::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(circle 7rem at var(--x) var(--y), var(--orange), transparent); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.techfx li:hover { translate: 0 -8px; border-color: transparent; }
+.techfx li:hover::before { opacity: 1; }
+.techfx .chip { display: grid; place-items: center; width: 4.75rem; height: 4.75rem; border-radius: 50%; background: var(--warm); box-shadow: 0 0 0 0 rgb(255 142 1 / .5); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), box-shadow .45s; }
+.techfx li:hover .chip { transform: rotate(-10deg) scale(1.15); box-shadow: 0 0 0 .6rem rgb(255 142 1 / .18), 0 0 2rem rgb(255 142 1 / .45); }
+.techfx .chip img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.techfx .name { font-weight: 600; font-size: .95rem; color: var(--warm); }
+@media (prefers-reduced-motion: reduce) {
+  .techfx { -webkit-mask: none; mask: none; }
+  .techfx-toggle { display: none; }
+  .techfx-track { width: auto; flex-wrap: wrap; justify-content: center; animation: none; }
+  .techfx li[aria-hidden='true'] { display: none; }
+}
