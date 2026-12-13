@@ -179,5 +179,14 @@ export default function SiteEffects() {
     return () => events.abort();
   }, [pathname]);
 
+  /* ---------- Rest looping animations while off screen ---------- */
+  useEffect(() => {
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting));
+    });
+    document.querySelectorAll('.marquee-track, .flight, .flow, .bars, .qr').forEach((el) => watch.observe(el));
+    return () => watch.disconnect();
+  }, [pathname]);
+
   return null;
 }
