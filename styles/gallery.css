@@ -17,6 +17,8 @@
 .print:nth-of-type(5) { grid-column: 9 / 13; margin-top: 1rem; --tilt: 1.8deg; }
 .print:nth-of-type(6) { grid-column: 2 / 7; margin-top: 3rem; --tilt: -2.2deg; }
 .print:nth-of-type(7) { grid-column: 7 / 13; --tilt: 1.4deg; }
+.print:nth-of-type(8) { grid-column: 2 / 6; margin-top: 2rem; --tilt: 2.2deg; }
+.print:nth-of-type(9) { grid-column: 7 / 12; margin-top: 5rem; --tilt: -1.8deg; }
 
 /* Each print swings from its pin */
 .hang { position: relative; padding: clamp(.6rem, 1vw, .9rem) clamp(.6rem, 1vw, .9rem) 1.1rem; border-radius: 6px; background: var(--warm); color: var(--ink); box-shadow: 0 30px 50px -20px rgb(0 0 0 / .8); transform-origin: 50% 6px; rotate: calc(var(--tilt) + var(--sway)); transition: rotate .6s cubic-bezier(.3, 1.8, .5, 1), scale .35s; }
@@ -54,6 +56,8 @@
 .viewer-print { width: min(56rem, 100vw - 2rem, (100svh - 15rem) * 1.333); min-width: 16rem; padding: .9rem; border-radius: 8px; background: var(--warm); color: var(--ink); animation: develop .45s ease; }
 .viewer-print p { padding: .8rem .25rem 0; color: var(--grey-dark); }
 .viewer-print strong { display: block; color: var(--ink); font: 600 1.5rem var(--display); }
+/* Portrait photos are shown whole in the full view */
+.viewer .is-tall img { object-fit: contain; }
 @keyframes develop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 .viewer-bar { display: flex; align-items: center; gap: .75rem; }
 .viewer-bar button { min-width: 3rem; height: 3rem; padding: 0 1rem; border: 1px solid rgb(244 241 234 / .4); border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }

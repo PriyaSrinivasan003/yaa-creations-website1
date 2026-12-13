@@ -1,4 +1,5 @@
 import Counters from '@/components/Counters';
+import TechList from '@/components/TechList';
 
 export const metadata = {
   title: "Careers | Yaa Creations",
@@ -21,24 +22,7 @@ export default function CareersPage() {
               <p className="eyebrow">Technology</p>
               <h2 id="stack-title">What you could work with</h2>
             </header>
-            <ul className="tech">
-              <li>React</li>
-              <li>Angular</li>
-              <li>.NET</li>
-              <li>Node.js</li>
-              <li>React Native</li>
-              <li>Flutter</li>
-              <li>Python</li>
-              <li>Java</li>
-              <li>PHP</li>
-              <li>C#</li>
-              <li>MySQL</li>
-              <li>PostgreSQL</li>
-              <li>MongoDB</li>
-              <li>AWS</li>
-              <li>Azure</li>
-              <li>Google Cloud</li>
-            </ul>
+            <TechList />
           </div>
         </section>
       </main>
