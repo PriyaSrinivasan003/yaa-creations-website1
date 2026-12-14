@@ -152,10 +152,12 @@ export default function AboutPage() {
             </div>
             <div className="vm-grid vm-pair">
               <article className="vm-card vm-small" data-rv="">
+                <span className="vm-no mono" aria-hidden="true">01</span>
                 <h3>Global perspective</h3>
                 <p>We work with a global mindset, and keep a close understanding of local market dynamics so our solutions stay locally relevant.</p>
               </article>
               <article className="vm-card vm-small" data-rv="" style={{ '--d': '120ms' }}>
+                <span className="vm-no mono" aria-hidden="true">02</span>
                 <h3>Commitment to excellence</h3>
                 <p>We do not just develop software. We engineer digital experiences that drive business growth and create competitive advantages.</p>
               </article>
@@ -174,12 +176,12 @@ export default function AboutPage() {
                 <ul className="ab-ticks">
                   {APPROACH.map((t, i) => (
                     <li key={t} style={{ '--d': `${i * 120}ms` }}>
-                      <span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.500l3.200 3.200L13 4.800" /></svg></span>{t}
+                      <span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{t}<i aria-hidden="true">→</i>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div data-rv="" style={{ '--d': '150ms' }}>
+              <div className="ab-team" data-rv="" style={{ '--d': '150ms' }}>
                 <h3 className="ab-sub">Our team</h3>
                 <p className="ab-note">Our strength lies in a diverse, talented team. Each member is chosen not only for technical skill, but for a passion for solving complex problems and driving innovation.</p>
                 <ul className="ab-chips">

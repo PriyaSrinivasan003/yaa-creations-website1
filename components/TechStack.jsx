@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 
 const LAYERS = [
   { id: 'backend', name: 'Backend', text: 'APIs, business logic and the integrations that tie a product together.', tools: [['nodejs', 'Node.js'], ['dotnet', '.NET'], ['csharp', 'C#'], ['python', 'Python'], ['java', 'Java'], ['php', 'PHP']] },
-  { id: 'web', name: 'Web', text: 'Fast, responsive web apps and dashboards.', tools: [['react', 'React'], ['angular', 'Angular']] },
+  { id: 'web', name: 'Web', text: 'Fast, responsive web apps and dashboards.', tools: [['react', 'React'], ['nextjs', 'Next.js'], ['angular', 'Angular']] },
   { id: 'mobile', name: 'Mobile', text: 'Android and iOS apps from one codebase.', tools: [['react-native', 'React Native'], ['flutter', 'Flutter']] },
   { id: 'data', name: 'Databases', text: 'Dependable storage for records, reports and search.', tools: [['mysql', 'MySQL'], ['postgresql', 'PostgreSQL'], ['mongodb', 'MongoDB']] },
   { id: 'cloud', name: 'Cloud', text: 'Hosting, scaling and backups on the major platforms.', tools: [['aws', 'AWS'], ['azure', 'Azure'], ['google-cloud', 'Google Cloud']] },
