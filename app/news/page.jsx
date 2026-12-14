@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Counters from '@/components/Counters';
+import NewsReader from '@/components/NewsReader';
 import LiteEmbed from '@/components/LiteEmbed';
 
 export const metadata = {
@@ -120,6 +121,8 @@ export default function NewsPage() {
               <Link href="/journey">Walk through the journey →</Link>
             </aside>
           </div>
+
+          <NewsReader />
 
           <section aria-labelledby="coverage-title">
             <h2 id="coverage-title" className="band">As covered by the press</h2>

@@ -11,23 +11,32 @@ import { smooth } from '@/lib/motion';
 const MOMENTS = [
   { art: 'launch', title: 'YaaConnect launch', text: 'Launched by Mr. Sivasankaran, Aircel founder', photo: '/life/launch.jpg', tag: 'Milestone' },
   { art: 'anniversary', title: '5th Anniversary', text: 'Five years of building together', photo: '/life/anniversary.jpg', tag: 'Milestone' },
-  { art: 'pongal', title: 'Pongal 2026', text: 'Tradition at the heart of our office', tag: 'Festival' },
+  { art: 'pongal', title: 'Pongal 2026', text: 'Tradition at the heart of our office', photo: '/life/pongal.jpg', tag: 'Festival' },
   { art: 'newyear', title: 'New Year 2026', text: 'New year, new ideas', tag: 'Festival' },
   { art: 'mensday', title: 'Men’s Day', text: 'Cheering the people in our team', photo: '/life/mensday.jpg', tag: 'Celebration' },
   { art: 'lunch', title: 'Team outing and lunch', text: 'Good food, better conversations', photo: '/life/outing.jpg', tag: 'Outing' },
   { art: 'discussion', title: 'Project discussion', text: 'Where solutions take shape', tag: 'Work' },
   { art: 'lamp', title: 'Lighting the lamp', text: 'A traditional start at our office', photo: '/life/lamp.jpg', focus: '50% 38%', tag: 'Tradition' },
   { art: 'cake', title: 'Sharing the cake', text: 'Sweet moments with the team', photo: '/life/cake.jpg', focus: '50% 18%', tag: 'Celebration' },
+  { art: 'team', title: 'The Yaa family', text: 'Everyone together at the office', photo: '/life/team.jpg', focus: '50% 45%', tag: 'Team' },
+  { art: 'movie', title: 'Movie day', text: 'A team outing to the cinema', photo: '/life/movie.jpg', focus: '50% 60%', tag: 'Outing' },
+  { art: 'teamlunch', title: 'Team lunch', text: 'Lunch together, away from the desks', photo: '/life/teamlunch.jpg', focus: '50% 55%', tag: 'Outing' },
+  { art: 'medverse', title: 'YaaConnect at Medverse', text: 'Meeting partners at the Medverse event', photo: '/life/medverse.jpg', focus: '50% 55%', tag: 'Event' },
+  { art: 'bday1', title: 'Birthday celebration', text: 'A cake and a happy desk', photo: '/life/bday-1.jpg', focus: '50% 35%', tag: 'Celebration' },
+  { art: 'bday2', title: 'Birthday celebration', text: 'Another year, another slice', photo: '/life/bday-2.jpg', focus: '50% 35%', tag: 'Celebration' },
+  { art: 'bday3', title: 'Birthday celebration', text: 'Chocolate cake and good wishes', photo: '/life/bday-3.jpg', focus: '50% 45%', tag: 'Celebration' },
+  { art: 'bday4', title: 'Birthday celebration', text: 'The whole team joins in', photo: '/life/bday-4.jpg', focus: '50% 50%', tag: 'Celebration' },
+  { art: 'bday5', title: 'Birthday celebration', text: 'Making the day special', photo: '/life/bday-5.jpg', focus: '50% 35%', tag: 'Celebration' },
 ];
 
-const TAGS = ['All', ...new Set(MOMENTS.map((m) => m.tag))];
 
+const REAL = MOMENTS.filter((m) => m.photo && m.art !== 'launch');
 const pad = (n) => String(n).padStart(2, '0');
 const src = (m) => m.photo || `/life/${m.art}.svg`;
 
 // The two bands: real photos first, each band in a different order so neighbours differ.
-const BAND_A = [0, 4, 1, 7, 5, 8, 2, 0, 4, 1, 7, 5];
-const BAND_B = [5, 8, 1, 3, 0, 7, 4, 6, 5, 8, 1, 0];
+const BAND_A = [0, 10, 4, 9, 12, 2, 8, 13, 1, 14, 7, 11];
+const BAND_B = [5, 11, 1, 15, 9, 16, 4, 12, 0, 17, 2, 10];
 
 export default function LifeGallery() {
   const arena = useRef(null);
@@ -36,7 +45,9 @@ export default function LifeGallery() {
   const dialog = useRef(null);
   const swipe = useRef(null);
   const [open, setOpen] = useState(null);
-  const [tag, setTag] = useState('All');
+  const ring = useRef(null);
+  const count = useRef(null);
+  const goal = useRef(0);
 
   /* ---------- The pinned gallery: page scroll turns the bands ---------- */
   useEffect(() => {
@@ -155,17 +166,68 @@ export default function LifeGallery() {
     return () => { cancelAnimationFrame(raf); seen.disconnect(); events.abort(); };
   }, []);
 
-  /* ---------- Index rows rise in as they arrive (and again after a filter) ---------- */
+  /* ---------- Curved carousel ---------- */
   useEffect(() => {
-    const items = document.querySelectorAll('.lf-row:not(.is-in)');
-    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('is-in');
-      seen.unobserve(e.target);
-    }), { threshold: 0.1 });
-    items.forEach((i) => seen.observe(i));
-    return () => seen.disconnect();
-  }, [tag]);
+    const box = ring.current;
+    const cards = [...box.querySelectorAll('.lc-card')];
+    const n = cards.length;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = 0, visible = true, raf = 0, drag = null, idle = 0, last = 0;
+    const place = () => {
+      const w = box.clientWidth;
+      const gap = Math.min(w * 0.3, 360);
+      cards.forEach((c, i) => {
+        let d = ((i - pos) % n + n) % n;
+        if (d > n / 2) d -= n;
+        const a = Math.abs(d);
+        c.style.transform = `translate3d(${(d * gap).toFixed(1)}px, 0, ${(-a * 120).toFixed(0)}px) rotateY(${(-d * 24).toFixed(1)}deg) scale(${Math.max(0.55, 1 - a * 0.06).toFixed(3)})`;
+        c.style.opacity = a > 2.6 ? '0' : String(Math.max(0, 1 - a * 0.22).toFixed(2));
+        c.style.zIndex = String(100 - Math.round(a * 10));
+        c.style.pointerEvents = a > 2.6 ? 'none' : 'auto';
+        c.classList.toggle('is-front', a < 0.5);
+      });
+      if (count.current) count.current.textContent = `${pad((Math.round(pos) % n + n) % n + 1)} / ${pad(n)}`;
+    };
+    const frame = (t) => {
+      const dt = Math.min(64, t - (last || t)); last = t;
+      if (!calm && !drag && performance.now() - idle > 2500) goal.current += dt * 0.00035;
+      pos += (goal.current - pos) * (calm ? 1 : Math.min(1, dt / 140));
+      place();
+      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    };
+    const run = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+    const down = (e) => { drag = { x: e.clientX, g: goal.current, moved: false }; idle = performance.now(); };
+    const move = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) drag.moved = true;
+      goal.current = drag.g - dx / Math.min(box.clientWidth * 0.3, 360);
+      idle = performance.now(); run();
+    };
+    const up = (e) => {
+      if (drag && !drag.moved) {
+        const card = e.target.closest?.('.lc-card');
+        if (card) {
+          const k = Number(card.dataset.k);
+          if (card.classList.contains('is-front')) setOpen(MOMENTS.indexOf(REAL[k]));
+          else { let d = ((k - goal.current) % n + n) % n; if (d > n / 2) d -= n; goal.current += d; idle = performance.now(); }
+        }
+      } else if (drag) goal.current = Math.round(goal.current);
+      drag = null;
+    };
+    const seen = new IntersectionObserver(([en]) => { visible = en.isIntersecting; run(); });
+    seen.observe(box);
+    const ev = new AbortController();
+    const { signal } = ev;
+    box.addEventListener('pointerdown', down, { signal });
+    addEventListener('pointermove', move, { signal });
+    addEventListener('pointerup', up, { signal });
+    addEventListener('resize', place, { signal });
+    place(); run();
+    return () => { cancelAnimationFrame(raf); seen.disconnect(); ev.abort(); };
+  }, []);
+
+  const nudge = (by) => { goal.current = Math.round(goal.current) + by; };
 
   /* ---------- Viewer ---------- */
   useEffect(() => {
@@ -182,7 +244,6 @@ export default function LifeGallery() {
   const close = () => dialog.current.close();
   const current = open === null ? null : MOMENTS[open];
   const titles = MOMENTS.map((m) => m.title);
-  const shown = MOMENTS.map((m, i) => ({ ...m, i })).filter((m) => tag === 'All' || m.tag === tag);
 
   return (
     <>
@@ -195,12 +256,12 @@ export default function LifeGallery() {
         <h1 className="lf-title">Work hard. <span className="accent">Celebrate harder.</span></h1>
         <div className="lf-cell lf-side">
           <p>Festivals, launches, outings and the small wins in between, from our office in Rasipuram.</p>
-          <a className="btn btn-solid btn-small" href="#archive">See every moment</a>
+          <a className="btn btn-solid btn-small" href="#carousel">See every moment</a>
         </div>
       </header>
 
       {/* The pinned gallery */}
-      <section ref={arena} className="lf-arena" aria-label="Moving gallery of moments. Scroll or drag sideways to turn it, or open the index below.">
+      <section ref={arena} className="lf-arena" aria-label="Moving gallery of moments. Scroll or drag sideways to turn it, or open the gallery below.">
         <div className="lf-pin">
           <span className="lf-coord mono" aria-hidden="true">11.46° N</span>
           <span className="lf-coord lf-coord-r mono" aria-hidden="true">78.18° E</span>
@@ -231,39 +292,22 @@ export default function LifeGallery() {
         </div>
       </section>
 
-      {/* Every moment, as an index */}
-      <section id="archive" className="lf-archive" aria-labelledby="archive-title">
-        <div className="wrap">
-          <header className="lf-archive-head">
-            <div>
-              <p className="eyebrow">The index</p>
-              <h2 id="archive-title">Moments at Yaa</h2>
-            </div>
-            <div className="lf-filters" role="group" aria-label="Show moments by type">
-              {TAGS.map((t) => (
-                <button key={t} type="button" className="lf-chip" aria-pressed={tag === t} onClick={() => setTag(t)}>
-                  {t}<sup>{t === 'All' ? MOMENTS.length : MOMENTS.filter((m) => m.tag === t).length}</sup>
-                </button>
-              ))}
-            </div>
-          </header>
-
-          <div className="lf-index">
-            <ol className="lf-rows" key={tag}>
-              {shown.map((m, n) => (
-                <li key={m.art} className="lf-row" style={{ '--d': `${n * 0.05}s` }}>
-                  <button type="button" onClick={() => setOpen(m.i)} aria-label={`Open ${m.title}`}>
-                    <span className="lf-num mono">{pad(m.i + 1)}</span>
-                    <span className="lf-thumb"><img src={src(m)} alt="" width="160" height="120" loading="lazy" decoding="async" style={{ objectPosition: m.focus }} /></span>
-                    <span className="lf-name">{m.title}</span>
-                    <span className="lf-text">{m.text}</span>
-                    <span className="lf-tag">{m.tag}</span>
-                    <span className="lf-go" aria-hidden="true">↗</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
+      {/* Curved 3D carousel */}
+      <section id="carousel" className="lc" aria-labelledby="lc-title">
+        <h2 id="lc-title">A look inside our world, one moment at a time.</h2>
+        <p className="lc-sub">Festivals, launches and ordinary days. Drag, swipe or use the arrows, and tap a photo to see it full size.</p>
+        <div ref={ring} className="lc-ring" data-cursor="drag">
+          {REAL.map((m, k) => (
+            <button key={m.art} type="button" className="lc-card" data-k={k} aria-label={m.title}>
+              <img src={src(m)} alt="" draggable="false" loading="lazy" style={{ objectPosition: m.focus }} />
+              <span className="lc-cap"><b>{m.title}</b><i>{m.tag}</i></span>
+            </button>
+          ))}
+        </div>
+        <div className="lc-nav">
+          <button type="button" onClick={() => nudge(-1)} aria-label="Previous photo">←</button>
+          <span className="mono" ref={count}>01 / {pad(REAL.length)}</span>
+          <button type="button" onClick={() => nudge(1)} aria-label="Next photo">→</button>
         </div>
       </section>
 

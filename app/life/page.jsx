@@ -1,4 +1,5 @@
 import LifeGallery from '@/components/LifeGallery';
+import LifeWall from '@/components/LifeWall';
 
 export const metadata = {
   title: 'Life at Yaa | Yaa Creations',
@@ -9,6 +10,7 @@ export default function LifePage() {
   return (
     <main id="main" className="life">
       <LifeGallery />
+      <LifeWall />
     </main>
   );
 }

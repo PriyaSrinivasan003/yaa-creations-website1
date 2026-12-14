@@ -59,3 +59,6 @@
 .year-nav button:hover { color: var(--warm); }
 .year-nav button[aria-current='true'] { background: var(--orange); color: var(--ink); }
 @media (max-width: 560px) { .year-nav button { padding: .35rem .3rem; font-size: .7rem; } }
+
+.photo.has-img { padding: 0; border: 0; }
+.photo.has-img img { object-position: 50% 40%; }

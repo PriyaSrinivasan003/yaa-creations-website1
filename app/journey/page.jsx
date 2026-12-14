@@ -67,13 +67,13 @@ export default function JourneyPage() {
                 </div>
               </li>
               <li className="panel year" id="y2023">
-                <figure className="photo">
-                  <span className="ph">Placeholder: photo from 2023–25</span>
+                <figure className="photo has-img">
+                  <img src="/journey/2024-anniversary.jpg" width="1600" height="1200" loading="lazy" alt="The Yaa Creations team gathered around a cake at the company's 5th anniversary celebration in 2024" />
                 </figure>
                 <span className="node" aria-hidden="true" />
                 <div className="story">
                   <h2 className="mono range">2023–25</h2>
-                  <p>Team passes 20; work reaches overseas clients.</p>
+                  <p>Team passes 20; work reaches overseas clients. In 2024 the team celebrates five years.</p>
                 </div>
               </li>
               <li className="panel year" id="y2026">

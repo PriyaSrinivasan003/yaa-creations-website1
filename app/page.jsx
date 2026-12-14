@@ -4,6 +4,7 @@ import Products from '@/components/home/Products';
 import TechStack from '@/components/TechStack';
 import Clients from '@/components/Clients';
 import PublicWork from '@/components/home/PublicWork';
+import LifeStrip from '@/components/home/LifeStrip';
 import HomeEffects from '@/components/HomeEffects';
 
 export const metadata = {
@@ -20,6 +21,21 @@ const SERVICES = [
   ['uiux', 'UI/UX Design', 'Clear screens designed around real users.'],
   ['support', 'Maintenance & Support', 'Keep your software secure and up to date.'],
   ['staff', 'Staff Augmentation', 'Add our developers to your team.'],
+];
+
+// Service panels: [id, name, text, gradient start, gradient end]
+const PHOTO = {
+  ai: ['/apps/aarudam/1.webp', 'bottom'],
+  custom: ['/products/docdentq.jpg', 'left top'],
+  web: ['/products/yaaconnect.png', 'center'],
+  mobile: ['/apps/docmotez-patient/1.webp', 'bottom'],
+  uiux: ['/apps/turfylock/1.webp', 'bottom'],
+  support: ['/apps/yaaconnectfr/1.webp', 'bottom'],
+  staff: ['/life/team.jpg', 'center 30%'],
+};
+const ALL = [
+  ['ai', 'AI & Machine Learning', 'Add prediction, automation and smart assistants to your business.', '#7c4dff', '#f6447e'],
+  ...SERVICES.map(([id, name, text], i) => [id, name, text, ...[['#ff8e01', '#f6447e'], ['#0b6bd3', '#14b8a6'], ['#f6447e', '#ff8e01'], ['#14b8a6', '#0b6bd3'], ['#5b3df5', '#0b6bd3'], ['#ff8e01', '#7c4dff']][i]]),
 ];
 
 const PRESS = [
@@ -58,33 +74,19 @@ export default function HomePage() {
               <h2 id="services-title">What we make. <span>Seven services, from the first screen design to years of support.</span></h2>
               <Link className="h-link" href="/services">All services and technology <span aria-hidden="true">→</span></Link>
             </header>
-            <div className="h-bento">
-              <article className="h-card tilt card-ai">
-                <div className="flow" aria-hidden="true">
-                  <svg viewBox="0 0 600 260" preserveAspectRatio="none">
-                    {['M110 130H250', 'M350 130C420 130 400 40 480 40', 'M350 130H480', 'M350 130C420 130 400 220 480 220'].map((d) => (
-                      <g key={d}><path d={d} /><path className="pulse" pathLength="1" d={d} /></g>
-                    ))}
-                  </svg>
-                  <span className="fnode in">Your data</span>
-                  <span className="fnode core"><img src="/mark.svg" alt="" />Model</span>
-                  <span className="fnode out o1">Prediction</span>
-                  <span className="fnode out o2">Automation</span>
-                  <span className="fnode out o3">Assistant</span>
-                </div>
-                <div>
-                  <h3>AI & Machine Learning</h3>
-                  <p>Add prediction, automation and smart assistants to your business.</p>
-                </div>
-              </article>
-              {SERVICES.map(([id, name, text]) => (
-                <article key={id} className={`h-card tilt card-${id}`}>
-                  <img className="art" src={`/services/${id}.svg`} alt="" loading="lazy" />
-                  <div>
+            <div className="h-acc">
+              {ALL.map(([id, name, text, a, b], i) => (
+                <Link key={id} href={`/services#${id}`} className="h-pn" style={{ '--a': a, '--b': b, '--i': i }}>
+                  <img className="h-pn-photo" src={PHOTO[id][0]} alt="" loading="lazy" style={{ objectPosition: PHOTO[id][1] }} />
+                  <span className="h-pn-no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="h-pn-vert" aria-hidden="true">{name}</span>
+                  <span className="h-pn-body">
+                    
                     <h3>{name}</h3>
                     <p>{text}</p>
-                  </div>
-                </article>
+                    <span className="h-pn-go">Explore <span aria-hidden="true">→</span></span>
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
@@ -104,6 +106,8 @@ export default function HomePage() {
         </section>
 
         <PublicWork />
+
+        <LifeStrip />
 
         <Clients />
 
