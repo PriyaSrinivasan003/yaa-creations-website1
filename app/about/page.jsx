@@ -7,6 +7,7 @@ import ServicesFx from '@/components/ServicesFx';
 import Counters from '@/components/Counters';
 
 export const metadata = {
+  alternates: { canonical: '/about' },
   title: "About us | Yaa Creations",
   description: "Yaa Creations began in 2019 with two laptops and is now a team of more than 25 people.",
 };

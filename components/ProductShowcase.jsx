@@ -68,6 +68,10 @@ function Product({ p, number }) {
             <Store href={app.play} store="Google Play" app={app.name} />
             {app.apple && <Store href={app.apple} store="App Store" app={app.name} />}
           </div>
+          <button type="button" className="pp-ask" onClick={() => window.dispatchEvent(new CustomEvent('yc-assist', { detail: `Tell me about ${app.name}. Who is it for and what are its main features?` }))}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z" /></svg>
+            Ask AI about {app.name}
+          </button>
           {p.link && <a className="pp-site" href={p.link} target="_blank" rel="noopener">{p.linkText} <span aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span></a>}
         </div>
       </div>

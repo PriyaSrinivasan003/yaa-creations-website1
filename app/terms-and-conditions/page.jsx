@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/terms-and-conditions' },
   title: "Terms and Conditions | Yaa Creations",
   description: "The terms that apply to the Yaa Creations website and services.",
 };

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import JourneyEffects from '@/components/JourneyEffects';
 
 export const metadata = {
+  alternates: { canonical: '/journey' },
   title: "Our Journey, 2019 to 2026 | Yaa Creations",
   description: "Yaa Creations from 2019 to 2026: from Rasipuram to the World.",
 };
@@ -38,7 +39,7 @@ export default function JourneyPage() {
               </li>
               <li className="panel year" id="y2020">
                 <figure className="photo has-img">
-                  <img src="/life/team.jpg" width="1600" height="1200" loading="lazy" alt="The Yaa Creations team standing together inside the office" />
+                  <img src="/life/team.jpg" width="1600" height="1200" loading="lazy" style={{ objectPosition: '50% 60%' }} alt="The Yaa Creations team standing together inside the office" />
                 </figure>
                 <span className="node" aria-hidden="true" />
                 <div className="story">
@@ -48,7 +49,7 @@ export default function JourneyPage() {
               </li>
               <li className="panel year" id="y2021">
                 <figure className="photo has-img">
-                  <img src="/life/outing.jpg" width="1600" height="1200" loading="lazy" alt="The Yaa Creations team on an outing, gathered outside under a tiled roof" />
+                  <img src="/life/outing.jpg" width="1600" height="1200" loading="lazy" style={{ objectPosition: '50% 70%' }} alt="The Yaa Creations team on an outing, gathered outside under a tiled roof" />
                 </figure>
                 <span className="node" aria-hidden="true" />
                 <div className="story">
@@ -58,7 +59,7 @@ export default function JourneyPage() {
               </li>
               <li className="panel year" id="y2022">
                 <figure className="photo has-img">
-                  <img src="/life/teamlunch.jpg" width="1600" height="1200" loading="lazy" alt="The Yaa Creations team outside a hotel after a team lunch" />
+                  <img src="/life/teamlunch.jpg" width="1600" height="1200" loading="lazy" style={{ objectPosition: '50% 75%' }} alt="The Yaa Creations team outside a hotel after a team lunch" />
                 </figure>
                 <span className="node" aria-hidden="true" />
                 <div className="story">
@@ -78,7 +79,7 @@ export default function JourneyPage() {
               </li>
               <li className="panel year" id="y2026">
                 <figure className="photo has-img">
-                  <img src="/life/pongal.jpg" width="1600" height="1200" loading="lazy" alt="The Yaa Creations team in traditional dress celebrating Pongal 2026 at the office" />
+                  <img src="/life/pongal.jpg" width="1600" height="1200" loading="lazy" style={{ objectPosition: '50% 30%' }} alt="The Yaa Creations team in traditional dress celebrating Pongal 2026 at the office" />
                 </figure>
                 <span className="node" aria-hidden="true" />
                 <div className="story">

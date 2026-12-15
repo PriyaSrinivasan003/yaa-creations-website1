@@ -3,3 +3,7 @@ node_modules
 next-env.d.ts
 _vite-backup
 AGENTS.md
+
+# Secrets
+.env
+.env*.local

@@ -4,6 +4,7 @@ import NewsReader from '@/components/NewsReader';
 import LiteEmbed from '@/components/LiteEmbed';
 
 export const metadata = {
+  alternates: { canonical: '/news' },
   title: "In the news | Yaa Creations",
   description: "Press coverage of Yaa Creations.",
 };

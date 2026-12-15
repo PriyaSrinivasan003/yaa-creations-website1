@@ -8,6 +8,7 @@ import LifeStrip from '@/components/home/LifeStrip';
 import HomeEffects from '@/components/HomeEffects';
 
 export const metadata = {
+  alternates: { canonical: '/' },
   title: 'Yaa Creations: AI and software, from Rasipuram to the World',
   description: 'Yaa Creations builds AI-powered products and custom software. Started in 2019 in Rasipuram, Tamil Nadu.',
 };

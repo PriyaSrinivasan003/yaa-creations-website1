@@ -4,6 +4,7 @@ import ServicesFx from '@/components/ServicesFx';
 import { SERVICES, TECH_GROUPS } from '@/lib/services';
 
 export const metadata = {
+  alternates: { canonical: '/services' },
   title: 'Services | Yaa Creations',
   description: 'AI and machine learning, custom software, web and mobile apps, UI/UX design, maintenance and support, and staff augmentation from Yaa Creations.',
 };

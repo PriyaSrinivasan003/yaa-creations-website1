@@ -19,6 +19,8 @@ Host it anywhere that runs Next.js (for example Vercel, or your own Node server)
 - Life at Yaa gallery (`components/LifeGallery.jsx`): to use a real photo, put it in `public/life/` and add `photo` to its entry.
 - Footer landscape: four drawn layers in `public/footer/`.
 - Contact chat (`components/ContactChat.jsx`): there is no server. Answers open in WhatsApp or the email app and the visitor presses send. Budget ranges are in the same file.
+- AI assistant ("Ask Yaa AI", `components/AssistantChat.jsx`, server route `app/api/chat/route.js`): answers questions about products and services on every page. Its knowledge is built from `lib/products.js` and `lib/services.js` (`lib/assistant.js`), so editing those updates the bot. Set `ANTHROPIC_API_KEY` (see `.env.example`) for AI answers with Claude; without it, the chat gives quick answers from the same data. Needs a Node host (not a static export).
+- SEO and standards: `app/sitemap.js`, `app/robots.js`, `app/manifest.js`, a 404 page (`app/not-found.jsx`), an error page (`app/error.jsx`), structured data and social previews in `app/layout.jsx`, security headers in `next.config.mjs`. Set `NEXT_PUBLIC_SITE_URL` if the site is not at yaacreations.com.
 - `_vite-backup/`: the earlier non-Next.js version. Delete it once you are happy.
 
 ## Before launch

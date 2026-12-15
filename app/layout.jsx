@@ -14,12 +14,63 @@ import '@/styles/products.css';
 import '@/styles/services.css';
 import '@/styles/about.css';
 import '@/styles/polish.css';
+import '@/styles/assistant.css';
+import '@/styles/notfound.css';
 import SiteEffects from '@/components/SiteEffects';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AssistantChat from '@/components/AssistantChat';
+import { PRODUCTS } from '@/lib/products';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata = {
-  icons: { icon: '/mark.svg' },
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Yaa Creations',
+  description: 'Yaa Creations builds AI-powered products and custom software. Started in 2019 in Rasipuram, Tamil Nadu.',
+  keywords: ['Yaa Creations', 'software company Tamil Nadu', 'AI development', 'custom software', 'mobile app development', 'web development', 'HRMS', 'telemedicine app', 'Rasipuram', 'Namakkal'],
+  authors: [{ name: 'Yaa Creations' }],
+  creator: 'Yaa Creations',
+  icons: { icon: [{ url: '/mark.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-icon.png' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Yaa Creations',
+    locale: 'en_IN',
+    images: [{ url: '/life/team.jpg', width: 1600, height: 1200, alt: 'The Yaa Creations team at the office in Rasipuram' }],
+  },
+  twitter: { card: 'summary_large_image' },
+  formatDetection: { telephone: false },
+};
+
+// Structured data so search engines understand the company and its products.
+const CATEGORY = { 'HR software': 'BusinessApplication', Healthcare: 'MedicalApplication', 'Dental clinics': 'MedicalApplication', Sports: 'SportsApplication' };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#org`,
+      name: 'Yaa Creations',
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo-original.png`,
+      foundingDate: '2019',
+      slogan: 'From Rasipuram to the World',
+      email: 'info@yaacreations.com',
+      telephone: '+91-90801-85828',
+      address: { '@type': 'PostalAddress', addressLocality: 'Rasipuram', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+      areaServed: ['IN', 'LK', 'SG', 'MY', 'QA', 'DE', 'CA'],
+      contactPoint: { '@type': 'ContactPoint', telephone: '+91-90801-85828', contactType: 'sales', availableLanguage: ['English', 'Tamil'] },
+    },
+    ...PRODUCTS.flatMap((p) => p.apps.map((a) => ({
+      '@type': 'SoftwareApplication',
+      name: a.name,
+      description: a.summary,
+      applicationCategory: CATEGORY[p.kind] || 'LifestyleApplication',
+      operatingSystem: a.apple ? 'Android, iOS' : 'Android',
+      url: `${SITE_URL}/products#${p.slug}`,
+      downloadUrl: a.play,
+      publisher: { '@id': `${SITE_URL}/#org` },
+    }))),
+  ],
 };
 
 export const viewport = {
@@ -50,6 +101,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Kaushan+Script&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       </head>
       <body>
         <div className="loader" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
@@ -61,6 +113,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <AssistantChat />
       </body>
     </html>
   );

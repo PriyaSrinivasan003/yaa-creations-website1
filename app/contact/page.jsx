@@ -1,6 +1,7 @@
 import ContactChat from '@/components/ContactChat';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: "Contact | Yaa Creations",
   description: "Tell us what to build. Chat with Yaa Creations, WhatsApp +91 90801 85828 or write to info@yaacreations.com.",
 };

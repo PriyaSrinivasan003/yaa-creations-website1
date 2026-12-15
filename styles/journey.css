@@ -60,5 +60,7 @@
 .year-nav button[aria-current='true'] { background: var(--orange); color: var(--ink); }
 @media (max-width: 560px) { .year-nav button { padding: .35rem .3rem; font-size: .7rem; } }
 
-.photo.has-img { padding: 0; border: 0; }
-.photo.has-img img { object-position: 50% 40%; }
+.photo.has-img { padding: 0; border: 0; isolation: isolate; box-shadow: 0 24px 48px -24px rgb(0 0 0 / .75); }
+.photo.has-img img { object-position: 50% 40%; filter: saturate(.92) contrast(1.03); }
+/* Thin inner frame and a soft fade at the bottom, so photos from different phones read as one set */
+.photo.has-img::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(244 241 234 / .14); background: linear-gradient(to top, rgb(11 15 14 / .35), transparent 35%); }
