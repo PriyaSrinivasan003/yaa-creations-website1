@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/privacy-policy' },
   title: "Privacy Policy | Yaa Creations",
   description: "How Yaa Creations collects, uses and protects your information.",
 };

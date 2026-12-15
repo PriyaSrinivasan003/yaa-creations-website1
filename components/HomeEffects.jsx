@@ -1,8 +1,8 @@
 'use client';
 
-// Home page motion below the hero: story highlight, product chapters, journey and closing lines, tilt cards.
+// Home page motion below the hero: story highlight, closing lines, counters and tilt cards.
 import { useLayoutEffect } from 'react';
-import { gsap, ScrollTrigger, smooth, prefersReduced, finePointer, runCounters } from '@/lib/motion';
+import { gsap, ScrollTrigger, prefersReduced, finePointer, runCounters } from '@/lib/motion';
 
 export default function HomeEffects() {
   useLayoutEffect(() => {
@@ -12,39 +12,6 @@ export default function HomeEffects() {
     const { signal } = events;
 
     const context = gsap.context(() => {
-      /* ---------- Products: the chapter and the screen follow the scroll ---------- */
-      // Not decorative motion, so it also runs with reduced motion (CSS removes the animation).
-      document.querySelectorAll('.show').forEach((show) => {
-        const screens = show.querySelectorAll('.screen');
-        const chapters = [...show.querySelectorAll('.chapter')];
-        let current = 0;
-        const set = (index) => {
-          if (index === current) return;
-          current = index;
-          show.dataset.step = index;
-          screens.forEach((s, i) => s.classList.toggle('is-active', i === index));
-          chapters.forEach((c, i) => c.classList.toggle('is-active', i === index));
-        };
-        const st = ScrollTrigger.create({
-          trigger: show,
-          start: 'top top',
-          end: 'bottom bottom',
-          onUpdate: (self) => {
-            const scaled = self.progress * chapters.length;
-            set(Math.min(chapters.length - 1, Math.floor(scaled)));
-            show.style.setProperty('--done', self.progress.toFixed(3));
-          },
-        });
-        chapters.forEach((chapter, i) => {
-          chapter.querySelector('button').addEventListener('click', () => {
-            const y = st.start + ((i + 0.5) / chapters.length) * (st.end - st.start);
-            if (smooth.lenis) smooth.lenis.scrollTo(y);
-            else scrollTo(0, y);
-            set(i);
-          }, { signal });
-        });
-      });
-
       if (reduced) return;
 
       /* ---------- Story: the words light up as you read ---------- */
@@ -54,17 +21,6 @@ export default function HomeEffects() {
         { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.h-statement', start: 'top 80%', end: 'bottom 45%', scrub: true } },
       );
 
-      /* ---------- Journey line draws as you scroll ---------- */
-      const vertical = matchMedia('(max-width: 760px)').matches;
-      gsap.from('.h-timeline-line', {
-        [vertical ? 'scaleY' : 'scaleX']: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: '.h-timeline', start: 'top 80%', end: 'bottom 55%', scrub: true },
-      });
-      document.querySelectorAll('.h-timeline li').forEach((li) => {
-        ScrollTrigger.create({ trigger: li, start: vertical ? 'top 70%' : 'top 65%', onEnter: () => li.classList.add('is-lit') });
-      });
-
       /* ---------- Closing connection lines ---------- */
       gsap.fromTo(
         '.closing-lines path',
@@ -72,7 +28,6 @@ export default function HomeEffects() {
         { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.h-close', start: 'top 75%', end: 'center center', scrub: true } },
       );
     });
-    if (reduced) document.querySelectorAll('.h-timeline li').forEach((li) => li.classList.add('is-lit'));
 
     const stopCounters = runCounters();
 

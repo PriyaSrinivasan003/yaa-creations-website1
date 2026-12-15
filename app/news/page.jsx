@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import Counters from '@/components/Counters';
+import NewsReader from '@/components/NewsReader';
+import LiteEmbed from '@/components/LiteEmbed';
 
 export const metadata = {
+  alternates: { canonical: '/news' },
   title: "In the news | Yaa Creations",
   description: "Press coverage of Yaa Creations.",
 };
@@ -120,6 +123,8 @@ export default function NewsPage() {
             </aside>
           </div>
 
+          <NewsReader />
+
           <section aria-labelledby="coverage-title">
             <h2 id="coverage-title" className="band">As covered by the press</h2>
             <div className="stories">
@@ -140,8 +145,8 @@ export default function NewsPage() {
             <h2 id="reels-title" className="band">On Instagram</h2>
             {REELS.map(({ id, account, date, caption, meaning, about }) => (
               <article key={id} className="reel">
-                {/* Instagram's own player, so the video stays with its creator */}
-                <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={`Instagram reel by ${account}`} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
+                {/* Instagram's own player, so the video stays with its creator; it loads when the visitor presses play */}
+                <LiteEmbed className="reel-player" src={`https://www.instagram.com/reel/${id}/embed/`} title={`Instagram reel by @${account}`} label="Play the reel" />
                 <div className="reel-text">
                   <p className="pub">@{account}</p>
                   <p className="mono when">{date}</p>

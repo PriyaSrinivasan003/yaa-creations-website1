@@ -1,0 +1,19 @@
+/* ---------- 404 and error pages ---------- */
+.nf { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding-block: 8rem 5rem; overflow: hidden; }
+.nf-body { position: relative; z-index: 1; max-width: 46rem; }
+.nf-body h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+.nf-body > p:not(.eyebrow) { color: var(--grey); max-width: 32rem; }
+.nf-code { display: flex; gap: .05em; font-size: clamp(6rem, 22vw, 15rem); font-weight: 500; line-height: .9; letter-spacing: -.06em; margin-bottom: 1.5rem; }
+.nf-code span { display: inline-block; background: linear-gradient(135deg, var(--orange), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: nf-float 3.2s ease-in-out infinite; }
+.nf-code span:nth-child(2) { animation-delay: .25s; }
+.nf-code span:nth-child(3) { animation-delay: .5s; }
+.nf-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.nf-orbit { position: absolute; right: -8vw; top: 50%; width: min(70vw, 44rem); aspect-ratio: 1; translate: 0 -50%; opacity: .55; }
+.nf-planet { position: absolute; inset: 32%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--pink), var(--plum) 60%, var(--navy)); box-shadow: 0 0 120px rgb(246 68 126 / .35); }
+.nf-ring { position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed rgb(244 241 234 / .25); animation: nf-spin 40s linear infinite; }
+.nf-ring::after { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 20px var(--orange); }
+.nf-ring.two { inset: 0; animation-duration: 70s; animation-direction: reverse; }
+@keyframes nf-float { 50% { transform: translateY(-12px); } }
+@keyframes nf-spin { to { transform: rotate(1turn); } }
+@media (max-width: 700px) { .nf-orbit { right: -40vw; opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .nf * { animation: none !important; } }
