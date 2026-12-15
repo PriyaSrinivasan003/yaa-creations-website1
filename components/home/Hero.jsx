@@ -34,20 +34,69 @@ export default function Hero() {
   useEffect(() => {
     let alive = true;
     const reduced = prefersReduced();
-    const canvas = root.current.querySelector('canvas');
+    const labels = root.current.querySelector('.globe-labels');
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // Three.js is loaded only here.
-    const boot = ({ createGlobe }) => {
+    const boot = ({ createGlobe }, canvas = root.current.querySelector('canvas')) => {
       if (!alive) return;
-      globe.current = createGlobe(canvas, root.current.querySelector('.globe-labels'), { reduced });
+      globe.current = createGlobe(canvas, labels, { reduced });
       return whenReady().then(() => alive && globe.current.start());
     };
-    // The 3D globe first; if the browser will not give us WebGL 2, draw the same globe in 2D.
-    import('@/lib/globe')
-      .then(boot)
+
+    // The 3D globe first. Browsers sometimes refuse WebGL 2 for a moment (the graphics process is busy or
+    // restarting), so ask a few times before settling for the same globe drawn in 2D.
+    const threeD = async (canvas, tries) => {
+      const mod = await import('@/lib/globe');
+      for (let i = 0; ; i++) {
+        try { return await boot(mod, canvas); } catch (err) {
+          if (i >= tries || !alive) throw err;
+          await wait(500 * (i + 1));
+        }
+      }
+    };
+
+    // On the 2D globe, keep checking whether WebGL 2 has come back; when it has, swap in the 3D globe
+    // on a fresh canvas (a canvas that already has a 2D context can never give a WebGL one).
+    let upgrade = 0;
+    const webgl2Ready = () => {
+      const probe = document.createElement('canvas').getContext('webgl2');
+      probe?.getExtension('WEBGL_lose_context')?.loseContext();
+      return !!probe;
+    };
+    const tryUpgrade = async () => {
+      if (!alive || document.hidden || !webgl2Ready()) return;
+      stopUpgrades();
+      const old = root.current.querySelector('canvas');
+      const fresh = old.cloneNode(false);
+      try {
+        globe.current?.destroy();
+        old.replaceWith(fresh);
+        await threeD(fresh, 1);
+        document.documentElement.classList.remove('no-webgl');
+      } catch (err) {
+        console.warn('3D globe still unavailable:', err);
+        fresh.replaceWith(old);
+        import('@/lib/globe2d').then((m) => boot(m, old));
+      }
+    };
+    const onVisible = () => !document.hidden && tryUpgrade();
+    const stopUpgrades = () => {
+      clearInterval(upgrade);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+
+    threeD(root.current.querySelector('canvas'), 2)
       .catch((err) => {
-        console.warn('3D globe unavailable, drawing the 2D globe instead:', err);
-        return import('@/lib/globe2d').then(boot);
+        console.warn('3D globe unavailable, drawing the 2D globe for now:', err?.message || err);
+        // A fresh canvas: a failed 3D attempt can leave a WebGL context on the old one.
+        const old = root.current.querySelector('canvas');
+        const fresh = old.cloneNode(false);
+        old.replaceWith(fresh);
+        return import('@/lib/globe2d').then((m) => boot(m, fresh)).then(() => {
+          upgrade = setInterval(tryUpgrade, 5000);
+          document.addEventListener('visibilitychange', onVisible);
+        });
       })
       .catch((err) => {
         console.warn('Globe unavailable:', err);
@@ -73,6 +122,7 @@ export default function Hero() {
 
     return () => {
       alive = false;
+      stopUpgrades();
       context.revert();
       globe.current?.destroy();
       globe.current = null;

@@ -66,7 +66,7 @@ html:not(.js) .pp-art, .pp.is-in .pp-art { opacity: 1; translate: none; rotate: 
 }
 @media (max-width: 999px) {
   .pp-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'name' 'art' 'text'; row-gap: 1.25rem; padding-block: 3rem; }
-  .pp h2 { font-size: clamp(2.6rem, 14vw, 7rem); }
+  .pp h2 { font-size: clamp(2.1rem, 12.5vw, 7rem); }
   .rail img { height: min(62vh, 30rem); height: min(62svh, 30rem); }
   .c-yaaconnect h2 { font-size: min(11vw, 7rem); } /* the longest name must fit one line */
   .thumb:nth-child(even) { margin-top: 0; }

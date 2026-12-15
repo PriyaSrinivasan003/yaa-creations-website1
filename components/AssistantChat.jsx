@@ -3,10 +3,22 @@
 // "Yaa Assist": a floating AI chat about our products and services, on every page.
 // Replies stream from /api/chat. Other components can open it with a question:
 //   window.dispatchEvent(new CustomEvent('yc-assist', { detail: 'Tell me about DocMotez' }))
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import YaaBot from '@/components/YaaBot';
 
 const STORE = 'yc-assist';
+const POS = 'yc-assist-pos';
+const EDGE = 16; // gap to the screen edge after the bot snaps to a side
+const CHATTER = [
+  'Need a hand? Ask me!',
+  'Psst… ask me about YaaConnect.',
+  'I know all about DocMotez!',
+  'Curious what we build?',
+  'You can drag me anywhere.',
+  'Planning a project? Let’s talk.',
+];
 const GREETING = 'Hi, I’m Yaa Assist. Ask me anything about our products, services or starting a project with us.';
 const STARTERS = [
   'Which products do you build?',
@@ -61,6 +73,116 @@ export default function AssistantChat() {
   const launcher = useRef(null);
   const abort = useRef(null);
   const pending = useRef(null);
+  const root = useRef(null);
+
+  /* ---------- Dragging the bot ----------
+     Grab the launcher and move it anywhere; on release it glides to the nearest side and stays there
+     (remembered in this browser). A press without movement is still a normal click. */
+  const [pos, setPos] = useState(null); // { side: 'left' | 'right', y: distance from the bottom in px }
+  const [dragging, setDragging] = useState(false);
+  const [place, setPlace] = useState({ down: false, h: 0, top: 0 });
+  const drag = useRef(null);
+  const moved = useRef(false);
+  const snapFrom = useRef(null);
+  const flight = useRef(false); // true when the next move is the bot flying by itself
+  const [flying, setFlying] = useState(false);
+  const [bubble, setBubble] = useState('');
+
+  useEffect(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem(POS));
+      if (p && (p.side === 'left' || p.side === 'right') && Number.isFinite(p.y)) setPos(p);
+    } catch {}
+  }, []);
+
+  // Keep the bot on screen when the window changes size.
+  useEffect(() => {
+    const fit = () => setPos((p) => {
+      if (!p || !launcher.current) return p;
+      const h = launcher.current.offsetHeight;
+      const y = Math.min(Math.max(p.y, EDGE), innerHeight - h - EDGE);
+      return y === p.y ? p : { ...p, y };
+    });
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
+
+  const onPointerDown = (e) => {
+    if (open || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const r = launcher.current.getBoundingClientRect();
+    drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, r };
+    moved.current = false;
+    // Follow this pointer even when a fast flick leaves the button straight away.
+    try { launcher.current.setPointerCapture(e.pointerId); } catch {}
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    if (!moved.current) {
+      if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return;
+      moved.current = true;
+      setDragging(true);
+    }
+    // Move with the pointer, never past the screen edges.
+    const dx = Math.min(Math.max(e.clientX - d.sx, 4 - d.r.left), innerWidth - 4 - d.r.right);
+    const dy = Math.min(Math.max(e.clientY - d.sy, 4 - d.r.top), innerHeight - 4 - d.r.bottom);
+    root.current.style.setProperty('--drag', `${dx}px ${dy}px`);
+  };
+  const onPointerUp = (e) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    drag.current = null;
+    if (!moved.current) return;
+    const r = launcher.current.getBoundingClientRect();
+    const side = r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
+    const y = Math.round(Math.min(Math.max(innerHeight - r.bottom, EDGE), innerHeight - r.height - EDGE));
+    snapFrom.current = r;
+    root.current.style.removeProperty('--drag');
+    setDragging(false);
+    setPos({ side, y });
+    try { localStorage.setItem(POS, JSON.stringify({ side, y })); } catch {}
+    setTimeout(() => { moved.current = false; }, 0); // swallow the click that follows a drag
+  };
+
+  // Glide from where it was dropped to its place on the side.
+  useLayoutEffect(() => {
+    const from = snapFrom.current;
+    if (!from || !launcher.current) return;
+    snapFrom.current = null;
+    const to = launcher.current.getBoundingClientRect();
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    if (!dx && !dy) return;
+    if (!flight.current) {
+      root.current.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .9, .3, 1.15)' });
+      return;
+    }
+    // Flying by itself: an arc through the air, leaning into the turn.
+    flight.current = false;
+    const dist = Math.hypot(dx, dy);
+    const lean = dx > 0 ? 10 : -10;
+    const trip = root.current.animate([
+      { transform: `translate(${dx}px, ${dy}px) rotate(0deg)` },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - Math.min(140, 40 + dist * 0.12)}px) rotate(${lean}deg)`, offset: 0.5 },
+      { transform: 'translate(0, 0) rotate(0deg)' },
+    ], { duration: Math.min(2600, 1100 + dist * 1.1), easing: 'cubic-bezier(.45, 0, .25, 1)' });
+    trip.onfinish = trip.oncancel = () => setFlying(false);
+  }, [pos]);
+
+  // Open the panel where there is room: above the bot, or below it when the bot sits high on the screen.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const measure = () => {
+      const r = launcher.current.getBoundingClientRect();
+      const above = r.top - 12 - EDGE;
+      const below = innerHeight - r.bottom - 12 - EDGE;
+      const down = above < 420 && below > above;
+      setPlace({ down, h: Math.max(down ? below : above, 240), top: r.top });
+    };
+    measure();
+    addEventListener('resize', measure);
+    return () => removeEventListener('resize', measure);
+  }, [open]);
 
   // Keep the conversation for this browser tab.
   useEffect(() => {
@@ -123,6 +245,69 @@ export default function AssistantChat() {
     return () => io.disconnect();
   }, []);
 
+  // Step aside while the Contact page's own chat is on screen, so its input and send button stay reachable.
+  const pathname = usePathname();
+  const [tuck, setTuck] = useState(false);
+  useEffect(() => {
+    const form = document.querySelector('.chat');
+    setTuck(false);
+    if (!form) return;
+    const io = new IntersectionObserver(([e]) => setTuck(e.isIntersecting));
+    io.observe(form);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  /* ---------- Moving by itself ----------
+     Every so often the bot flies to a new spot along the screen edges, or does a loop in place,
+     and sometimes says something. It holds still while the chat is open, while it is hovered or dragged,
+     beside the Contact form, in a background tab, and for visitors who prefer reduced motion.
+     Its own trips are not saved; only where a visitor drops it is. */
+  useEffect(() => {
+    if (open || dragging || tuck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer = 0;
+    let quiet = 0;
+    const say = () => {
+      if (Math.random() < 0.55) return;
+      setBubble(CHATTER[Math.floor(Math.random() * CHATTER.length)]);
+      clearTimeout(quiet);
+      quiet = setTimeout(() => setBubble(''), 3400);
+    };
+    const trip = () => {
+      const el = launcher.current;
+      if (!el || document.hidden || el.matches(':hover') || drag.current) return schedule();
+      const r = el.getBoundingClientRect();
+      const roll = Math.random();
+      if (roll < 0.3) {
+        // Show off: a loop in place.
+        setFlying(true);
+        const loop = el.querySelector('.assist-launch-bot').animate([
+          { transform: 'none' },
+          { transform: 'translateY(-46px) rotate(-180deg) scale(1.1)', offset: 0.45 },
+          { transform: 'translateY(-46px) rotate(-360deg) scale(1.1)', offset: 0.75 },
+          { transform: 'none' },
+        ], { duration: 1500, easing: 'cubic-bezier(.45, 0, .25, 1)' });
+        loop.onfinish = loop.oncancel = () => { setFlying(false); say(); };
+      } else {
+        // Fly to the other side, or cruise to a new height on the same side.
+        const side = r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right';
+        const next = roll < 0.65 ? (side === 'left' ? 'right' : 'left') : side;
+        const low = 96; // stays clear of the footer's last row
+        const high = Math.max(low, innerHeight - r.height - 110); // and below the menu bar
+        const y = Math.round(low + Math.random() * (high - low));
+        snapFrom.current = r;
+        flight.current = true;
+        setFlying(true);
+        setPos({ side: next, y });
+        setTimeout(say, Math.min(2600, 1100 + Math.hypot(innerWidth, innerHeight) * 0.6));
+      }
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(trip, 10000 + Math.random() * 6000); };
+    schedule();
+    return () => { clearTimeout(timer); clearTimeout(quiet); };
+  }, [open, dragging, tuck]);
+  useEffect(() => { if (open || dragging) setBubble(''); }, [open, dragging]);
+
   // Open from elsewhere on the site, optionally with a question to ask.
   useEffect(() => {
     const onAsk = (e) => {
@@ -162,10 +347,18 @@ export default function AssistantChat() {
   const thinking = busy && last?.role === 'assistant' && !last.content;
 
   return (
-    <div className={`assist${open ? ' is-open' : ''}${lift && !open ? ' is-lifted' : ''}`}>
+    <div
+      ref={root}
+      className={`assist${open ? ' is-open' : ''}${lift && !open && (!pos || pos.y < 90) ? ' is-lifted' : ''}${tuck && !open ? ' is-tucked' : ''}${pos?.side === 'left' ? ' is-left' : ''}${open && place.down ? ' is-down' : ''}${dragging ? ' is-dragging' : ''}`}
+      style={{
+        ...(pos && { bottom: pos.y }),
+        ...(open && place.down && { top: place.top, bottom: 'auto' }),
+        ...(open && place.h && { '--assist-h': `${place.h}px` }),
+      }}
+    >
       <section id="yaa-assist" className="assist-panel" role="dialog" aria-modal="false" aria-labelledby="assist-title" inert={!open}>
         <header className="assist-head">
-          <span className="assist-avatar" aria-hidden="true"><img src="/mark.svg" alt="" /><i /></span>
+          <span className="assist-avatar" aria-hidden="true"><YaaBot variant="head" mood={busy ? 'busy' : ''} /><i /></span>
           <div>
             <h2 id="assist-title">Yaa Assist</h2>
             <p>{mode === 'offline' ? 'Quick answers about Yaa Creations' : 'AI answers about our products and services'}</p>
@@ -177,6 +370,11 @@ export default function AssistantChat() {
         </header>
 
         <div className="assist-log" ref={log} data-lenis-prevent="" aria-live="polite" aria-busy={busy}>
+          {messages.length === 0 && (
+            <div className="assist-hero" aria-hidden="true">
+              <YaaBot />
+            </div>
+          )}
           <div className="assist-msg bot"><p>{GREETING}</p></div>
           {messages.length === 0 && (
             <div className="assist-starters" role="group" aria-label="Suggested questions">
@@ -209,12 +407,13 @@ export default function AssistantChat() {
       </section>
 
       <button
-        type="button" ref={launcher} className="assist-launch" onClick={() => setOpen((o) => !o)}
-        aria-expanded={open} aria-controls="yaa-assist"
+        type="button" ref={launcher} className="assist-launch" data-cursor="drag"
+        onClick={() => { if (!moved.current) setOpen((o) => !o); }}
+        onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
+        aria-expanded={open} aria-controls="yaa-assist" title="Click to chat, or drag me anywhere"
       >
-        <span className="assist-launch-orb" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" /></svg>
-        </span>
+        <span className="assist-launch-bot" aria-hidden="true"><YaaBot mood={dragging || flying ? 'fly' : busy ? 'busy' : ''} /></span>
+        {bubble && <span className="assist-bubble" aria-hidden="true">{bubble}</span>}
         <span className="assist-launch-text">{open ? 'Close' : 'Ask Yaa AI'}</span>
       </button>
     </div>
