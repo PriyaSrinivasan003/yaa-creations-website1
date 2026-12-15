@@ -35,7 +35,7 @@ export const metadata = {
     type: 'website',
     siteName: 'Yaa Creations',
     locale: 'en_IN',
-    images: [{ url: '/life/team.jpg', width: 1600, height: 1200, alt: 'The Yaa Creations team at the office in Rasipuram' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'Yaa Creations logo. AI products and custom software, from Rasipuram to the World' }],
   },
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
