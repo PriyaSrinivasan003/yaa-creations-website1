@@ -44,6 +44,16 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Motto */}
+        <section className="h-motto" aria-label="Our motto">
+          <div className="wrap">
+            <blockquote lang="ta">
+              <p>ஊர் சிறியதாக இருக்கலாம்...</p>
+              <p className="h-motto-b">எங்கள் கனவுகள் உலகளாவியது!</p>
+            </blockquote>
+          </div>
+        </section>
+
         <Products />
 
         {/* Tech stack */}

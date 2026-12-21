@@ -11,6 +11,25 @@ const REACH = [
   ['Call', '+91 90801 85828', 'tel:+919080185828', <path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />, true],
 ];
 
+const FLAGS = {
+  in: (
+    <svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#ff9933" /><rect y="7" width="30" height="6" fill="#fff" /><rect y="13" width="30" height="7" fill="#138808" /><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth=".7" /><circle cx="15" cy="10" r=".5" fill="#000080" /></svg>
+  ),
+  ca: (
+    <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff" /><rect width="7.500" height="20" fill="#d52b1e" /><rect x="22.500" width="7.500" height="20" fill="#d52b1e" /><path d="M15 3.500l1.400 2.600 1.600-.7-.6 4.200 2-1.800.6 1.400 1.400-.4-1.200 3.400.9.700-3.700 1.900.2 1.500-2.600-.4V17h-.8v-2.500l-2.600.4.200-1.500-3.700-1.900.9-.7-1.200-3.400 1.400.4.600-1.400 2 1.800-.6-4.200 1.600.7z" fill="#d52b1e" /></svg>
+  ),
+  sg: (
+    <svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#ef3340" /><rect y="10" width="30" height="10" fill="#fff" /><circle cx="7" cy="5" r="3" fill="#fff" /><circle cx="8.300" cy="5" r="3" fill="#ef3340" /><g fill="#fff"><circle cx="10.500" cy="2.700" r=".55" /><circle cx="12.600" cy="4.200" r=".55" /><circle cx="11.800" cy="6.600" r=".55" /><circle cx="9.200" cy="6.600" r=".55" /><circle cx="8.400" cy="4.200" r=".55" /></g></svg>
+  ),
+};
+
+const OFFICES = [
+  ['in', 'India', 'Registered Office', 'No.108 Marutham Paradise Apartment, Urapakkam, Chennai – 603210.'],
+  ['in', 'India', 'Development Center', '3rd Floor, Kendy Plaza, TVS Street, V.Nagar, Rasipuram, Namakkal – 637 408', '+91 90801 85828', 'tel:+919080185828'],
+  ['ca', 'Canada', 'Sales', '', '+1 (819) 678-3604', 'tel:+18196783604', 'sales@yaacreations.com'],
+  ['sg', 'Singapore', 'Sales', '', '+65 9380 1745', 'tel:+6593801745', 'sales@yaacreations.com'],
+];
+
 const STEPS = [
   ['You tell us', 'Answer four short questions about what you want to build.'],
   ['We reply', 'The team gets back to you on WhatsApp or email.'],
@@ -81,6 +100,22 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+        </section>
+        <section className="wrap offices" aria-labelledby="offices-title">
+          <p className="eyebrow">Our offices</p>
+          <h2 id="offices-title">Rasipuram to the world.</h2>
+          <ul className="office-grid">
+            {OFFICES.map(([code, country, role, addr, phone, tel, mail]) => (
+              <li key={country + role} className="office">
+                <span className="flag" role="img" aria-label={`Flag of ${country}`}>{FLAGS[code]}</span>
+                <h3>{country}</h3>
+                <p className="office-role mono">{role}</p>
+                {addr && <p>{addr}</p>}
+                {phone && <p><a className="mono" href={tel}>{phone}</a></p>}
+                {mail && <p><a href={`mailto:${mail}`}>{mail}</a></p>}
+              </li>
+            ))}
+          </ul>
         </section>
         <section className="wrap map-block" aria-labelledby="map-title">
           <div className="map-head">
