@@ -161,3 +161,59 @@
 .lc-nav button { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / .3); background: transparent; color: #fff; font-size: 1.1rem; cursor: pointer; transition: background-color .25s, color .25s; }
 .lc-nav button:hover { background: #fff; color: #000; }
 .lc-nav .mono { min-width: 5rem; font-size: .8rem; color: rgb(244 241 234 / .7); }
+
+/* ---------- Photos coming out of a folder, then settling into a mosaic ---------- */
+.lfo { --p: 0; position: relative; height: 420vh; }
+.lfo-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.lfo-hint { position: absolute; top: 5rem; left: 50%; translate: -50% 0; opacity: clamp(0, calc(1 - var(--p) * 12), 1); }
+/* invisible grid: only measured, to find where each photo lands */
+.lfo-grid { position: absolute; inset: 5.5rem clamp(.75rem, 1.5vw, 1.5rem) clamp(.75rem, 1.5vw, 1.5rem); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(3, 1fr); gap: clamp(.5rem, 1vw, .8rem); visibility: hidden; }
+.lfo-slot.s1 { grid-area: 1 / 1 / 2 / 4; } .lfo-slot.s2 { grid-area: 1 / 4 / 3 / 7; } .lfo-slot.s3 { grid-area: 1 / 7 / 2 / 13; }
+.lfo-slot.s4 { grid-area: 2 / 1 / 3 / 4; } .lfo-slot.s5 { grid-area: 2 / 7 / 3 / 10; } .lfo-slot.s6 { grid-area: 2 / 10 / 3 / 13; }
+.lfo-slot.s7 { grid-area: 3 / 1 / 4 / 4; } .lfo-slot.s8 { grid-area: 3 / 4 / 4 / 7; } .lfo-slot.s9 { grid-area: 3 / 7 / 4 / 13; }
+@media (max-width: 700px) {
+  .lfo-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); }
+  .lfo-slot.s1, .lfo-slot.s2, .lfo-slot.s3, .lfo-slot.s4, .lfo-slot.s5, .lfo-slot.s6, .lfo-slot.s7, .lfo-slot.s8 { grid-area: auto; }
+  .lfo-slot.s9 { grid-area: 5 / 1 / 6 / 3; }
+}
+.lfo-back, .lfo-front { --gone: clamp(0, calc(1 - (var(--p) - .5) * 8), 1); position: absolute; left: 50%; translate: -50% 0; bottom: 4rem; width: min(30rem, 78vw); height: min(21rem, 54vw); border-radius: 6px 22px 22px 22px; opacity: var(--gone); }
+.lfo-back { background: #e08a00; z-index: 1; }
+.lfo-back::before { content: ''; position: absolute; left: 0; top: -1.6rem; width: 42%; height: 2rem; border-radius: 14px 22px 0 0; background: #e08a00; }
+.lfo-front { height: min(16rem, 41vw); background: linear-gradient(180deg, #ffa91f, #ff8e01); box-shadow: 0 -6px 18px rgb(0 0 0 / .18); display: grid; place-items: end start; padding: 1.2rem 1.4rem; z-index: 5; }
+.lfo-front span { color: var(--ink); }
+.lfo-photo {
+  /* photo i starts a little after the one before, and travels folder -> its cell */
+  --k: clamp(0, calc((var(--p) - .04 - var(--i) * .065) / .26), 1);
+  position: absolute; margin: 0; overflow: hidden; background: #111; z-index: calc(10 + var(--i));
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -16px rgb(0 0 0 / .55);
+  transform-origin: 50% 50%;
+  translate: calc(var(--fx) * (1 - var(--k))) calc(var(--fy) * (1 - var(--k)));
+  scale: calc(var(--s0) + (1 - var(--s0)) * var(--k));
+  rotate: calc(var(--t) * 14deg * (1 - var(--k)));
+  opacity: clamp(0, calc(var(--k) * 8), 1);
+}
+.lfo-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* the whole photo is always shown (never cropped); a blurred copy fills any spare room */
+.lfo-photo .lfo-img { object-fit: contain; }
+.lfo-photo .lfo-bg { object-fit: cover; filter: blur(18px) brightness(.8); scale: 1.2; }
+
+/* ---------- Home motto ---------- */
+.h-motto { padding: clamp(3.5rem, 9vw, 7rem) 0; background: var(--ink); color: var(--warm); text-align: center; }
+.h-motto blockquote { margin: 0; }
+.h-motto p { margin: 0; font-size: clamp(1.8rem, 5vw, 4rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.h-motto .h-motto-b { margin-top: .4em; color: var(--orange); }
+
+/* ---------- Contact: offices with flags ---------- */
+.offices { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.offices h2 { margin: .3em 0 1.2em; }
+.office-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.office { padding: 1.4rem; border-radius: 20px; background: #fff; border: 1px solid rgb(11 15 14 / .12); }
+.office .flag { display: block; width: 3rem; aspect-ratio: 3 / 2; margin-bottom: 1rem; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); }
+.office .flag svg { display: block; width: 100%; height: 100%; }
+.office h3 { margin: 0; font-size: 1.4rem; }
+.office-role { margin: .2rem 0 .8rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; }
+.office p { margin: .3rem 0; }
+.office a { text-decoration: underline; text-underline-offset: 3px; }
+
+.lfo-photo { cursor: zoom-in; }

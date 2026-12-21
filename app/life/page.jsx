@@ -1,5 +1,5 @@
 import LifeGallery from '@/components/LifeGallery';
-import LifeWall from '@/components/LifeWall';
+import LifeFolder from '@/components/LifeFolder';
 
 export const metadata = {
   alternates: { canonical: '/life' },
@@ -11,7 +11,7 @@ export default function LifePage() {
   return (
     <main id="main" className="life">
       <LifeGallery />
-      <LifeWall />
+      <LifeFolder />
     </main>
   );
 }
