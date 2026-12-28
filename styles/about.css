@@ -177,8 +177,10 @@
 .vm-pair { margin-top: 1.25rem; }
 
 /* ---------- About: Meet the CEO (editorial page on crumpled paper) ---------- */
+/* The crumpled paper itself; the home press page uses it too */
+:root { --crumpled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .015' numOctaves='5' seed='7' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2.6' lighting-color='%23f7f4ed'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E"); }
 .fp { position: relative; padding-block: clamp(4rem, 8vw, 7rem); color: #15120f; overflow: hidden; --serif: 'Bodoni Moda', 'Didot', 'Playfair Display', Georgia, serif; --brush: 'Kaushan Script', 'Brush Script MT', cursive; }
-.fp-paper { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .015' numOctaves='5' seed='7' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2.6' lighting-color='%23f7f4ed'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E") center / 100% 100% no-repeat, #ebe6db; }
+.fp-paper { position: absolute; inset: 0; background: var(--crumpled) center / 100% 100% no-repeat, #ebe6db; }
 .fp-paper::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(60 45 20 / .18)), linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .35) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: fp-light 9s ease-in-out infinite; }
 @keyframes fp-light { to { background-position: 0 0, 250% 0; } }
 .fp-wrap { position: relative; z-index: 1; }
