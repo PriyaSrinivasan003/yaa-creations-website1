@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import Hero from '@/components/home/Hero';
+import JourneyPath from '@/components/home/JourneyPath';
 import Products from '@/components/home/Products';
 import TechStack from '@/components/TechStack';
 import Clients from '@/components/Clients';
 import PublicWork from '@/components/home/PublicWork';
 import LifeStrip from '@/components/home/LifeStrip';
+import Press from '@/components/home/Press';
 import HomeEffects from '@/components/HomeEffects';
 
 export const metadata = {
@@ -14,14 +16,6 @@ export const metadata = {
 };
 
 const STORY = 'In 2019, Yaa Creations began in Rasipuram with two laptops. Today the team builds AI products and custom software, with clients in seven countries.';
-
-const PRESS = [
-  ['The Economic Times', 'From a nine-year Chennai IT career to a village software business', '11 November 2026', 'https://economictimes.indiatimes.com/news/new-updates/farmers-son-from-small-tamil-nadu-village-builds-rs-1-5-crore-software-business-after-quitting-nine-year-chennai-it-career-starting-with-just-two-laptops/articleshow/135726070.cms'],
-  ['YourStory', 'From a Namakkal village to seven countries', 'September 2026', 'https://yourstory.com/2026/09/yaa-creations-namakkal-software-startup-rs-1-5-crore-revenue'],
-  ['readPrism', 'Summary of the national coverage', '', 'https://www.readprism.news/story/6e896769-8be1-4eaa-b85a-1812bba44dc2'],
-];
-
-const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 export default function HomePage() {
   return (
@@ -44,15 +38,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Motto */}
+        {/* Motto: English first, the Tamil original shows on hover or focus (touch screens show both) */}
         <section className="h-motto" aria-label="Our motto">
           <div className="wrap">
-            <blockquote lang="ta">
-              <p>ஊர் சிறியதாக இருக்கலாம்...</p>
-              <p className="h-motto-b">எங்கள் கனவுகள் உலகளாவியது!</p>
+            <blockquote tabIndex={0}>
+              <div className="h-motto-en">
+                <p>The town may be small...</p>
+                <p className="h-motto-b">but our dreams are global!</p>
+              </div>
+              <div className="h-motto-ta" lang="ta">
+                <p>ஊர் சிறியதாக இருக்கலாம்...</p>
+                <p className="h-motto-b">எங்கள் கனவுகள் உலகளாவியது!</p>
+              </div>
             </blockquote>
           </div>
         </section>
+
+        <JourneyPath />
 
         <Products />
 
@@ -73,33 +75,7 @@ export default function HomePage() {
 
         <Clients />
 
-        {/* Press */}
-        <section className="h-section h-press" aria-labelledby="press-title">
-          <div className="wrap">
-            <header className="h-head">
-              <h2 id="press-title">A village story the nation read.</h2>
-              <Link className="h-link" href="/news">All coverage <span aria-hidden="true">→</span></Link>
-            </header>
-            <div className="h-press-grid">
-              <article className="lead-story">
-                <p className="pub">The Times of India</p>
-                <h3>
-                  <a href="https://timesofindia.indiatimes.com/life-style/people/a-farmers-son-watched-his-villages-fortunes-depend-on-farming-today-his-namakkal-software-company-has-26-employees-clients-in-seven-countries-and-rs-1-5-crore-in-annual-project-revenue/articleshow/135701684.cms" target="_blank" rel="noopener">A farmer’s son builds a Namakkal software firm with clients in seven countries<NewTab /></a>
-                </h3>
-                <p className="mono date">11 November 2026</p>
-              </article>
-              <ul>
-                {PRESS.map(([pub, title, date, href]) => (
-                  <li key={pub}>
-                    <p className="pub">{pub}</p>
-                    <h3><a href={href} target="_blank" rel="noopener">{title}<NewTab /></a></h3>
-                    <p className="mono date">{date}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+        <Press />
 
         {/* Closing */}
         <section className="h-close" aria-labelledby="closing-title">

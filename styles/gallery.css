@@ -203,6 +203,16 @@
 .h-motto blockquote { margin: 0; }
 .h-motto p { margin: 0; font-size: clamp(1.8rem, 5vw, 4rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
 .h-motto .h-motto-b { margin-top: .4em; color: var(--orange); }
+.h-motto-ta { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+@media (hover: hover) {
+  /* both languages share one cell, so the section never changes height */
+  .h-motto blockquote { display: grid; align-items: center; cursor: default; }
+  .h-motto-en, .h-motto-ta { grid-area: 1 / 1; transition: opacity .45s ease, transform .6s cubic-bezier(.2, .8, .2, 1), filter .45s ease; }
+  .h-motto-ta { margin-top: 0; opacity: 0; transform: translateY(1.2rem); filter: blur(8px); }
+  .h-motto blockquote:hover .h-motto-en, .h-motto blockquote:focus-visible .h-motto-en { opacity: 0; transform: translateY(-1.2rem); filter: blur(8px); }
+  .h-motto blockquote:hover .h-motto-ta, .h-motto blockquote:focus-visible .h-motto-ta { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .h-motto-en, .h-motto-ta { transition: none; } }
 
 /* ---------- Contact: offices with flags ---------- */
 .offices { padding-block: clamp(2.5rem, 6vw, 5rem); }

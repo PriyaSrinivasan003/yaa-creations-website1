@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Counters from '@/components/Counters';
 import NewsReader from '@/components/NewsReader';
 import LiteEmbed from '@/components/LiteEmbed';
+import { PRESS } from '@/lib/press';
 
 export const metadata = {
   alternates: { canonical: '/news' },
@@ -66,7 +67,8 @@ const ROAD = [
   ['2026', 'Five products and seven countries'],
 ];
 
-const ALSO = ['Moneycontrol', 'Goodreturns', 'Oneindia', 'Times India', 'MSN', 'Dailyhunt', 'TamilTech', 'Money9', 'The Fox Daily', 'Dakshin News', 'Daily Pinnacle', 'Capital Kranti'];
+// The outlets that do not already have a card above
+const ALSO = PRESS.filter(({ name }) => !COVERAGE.some(({ pub }) => pub === name));
 
 export default function NewsPage() {
   return (
@@ -162,7 +164,9 @@ export default function NewsPage() {
           <section aria-labelledby="also-title">
             <h2 id="also-title" className="band">Also featured in</h2>
             <ul className="also-list">
-              {ALSO.map((name) => <li key={name}>{name}</li>)}
+              {ALSO.map(({ id, name, href }) => (
+                <li key={id}>{href ? <a href={href} target="_blank" rel="noopener">{name} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a> : name}</li>
+              ))}
             </ul>
           </section>
 
