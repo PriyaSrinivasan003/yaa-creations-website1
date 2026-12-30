@@ -97,6 +97,8 @@ export default function Page() {
             <br />Phone: <a href="tel:+919080185828">+91-9080185828</a>
             <br />Location: Rasipuram, Tamil Nadu, India
           </address>
+          <h2>Credits</h2>
+          <p>The 3D head on our home page is based on “Infinite, 3D Head Scan” by Lee Perry-Smith (<a href="https://www.triplegangers.com" target="_blank" rel="noopener">triplegangers.com</a>), used under a <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons Attribution 3.0 licence</a>. The model was compressed for this website.</p>
         </div>
         <nav className="legal-links" aria-label="Legal pages">
           <Link href="/privacy-policy">Privacy Policy</Link>

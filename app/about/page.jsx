@@ -2,7 +2,6 @@ import Link from 'next/link';
 import CeoSection from '@/components/CeoSection';
 import LiteEmbed from '@/components/LiteEmbed';
 import { GovCards } from '@/components/home/PublicWork';
-import IndustryFx from '@/components/IndustryFx';
 import ServicesFx from '@/components/ServicesFx';
 import Counters from '@/components/Counters';
 
@@ -77,7 +76,7 @@ export default function AboutPage() {
   return (
     <>
       <main id="main">
-        <div className="about-hero">
+        <div className="about-hero night">
         <section className="wrap page-hero">
           <p className="eyebrow">About us</p>
           <h1>Two laptops, then a <span className="accent">team.</span></h1>
@@ -85,8 +84,8 @@ export default function AboutPage() {
           <Link className="btn btn-line" href="/journey">See Our Journey</Link>
         </section>
         </div>
-        <section className="counters light" aria-label="Yaa Creations in numbers">
-          <dl className="wrap counter-grid">
+        <section className="counters" aria-label="Yaa Creations in numbers">
+          <dl className="wrap counter-grid rule-grid">
             <div>
               <dt>years building</dt>
               <dd className="mono">
@@ -130,7 +129,7 @@ export default function AboutPage() {
               <p className="eyebrow">Where we are headed</p>
               <h2 id="vm-title">Our vision and mission.</h2>
             </header>
-            <div className="vsp">
+            <div className="vsp rule-grid">
               {[VM[1], VM[0]].map(({ id, title, text, values }, n) => (
                 <article key={id} className={`vsp-half vsp-${id}`} data-rv="" style={{ '--d': `${n * 160}ms` }} aria-labelledby={`${id}-heading`}>
                   <p className="vsp-text">{text}</p>
@@ -145,20 +144,13 @@ export default function AboutPage() {
                   </ul>
                 </article>
               ))}
-              <svg className="vsp-emblem" viewBox="0 0 120 70" aria-hidden="true" fill="none" strokeWidth="3" strokeLinecap="round">
-                <path className="vsp-line" d="M2 35h116" />
-                <path className="vsp-arc" d="M30 35a30 30 0 0 1 60 0" />
-                <path className="vsp-arc" d="M90 35a30 30 0 0 1-60 0" />
-              </svg>
             </div>
-            <div className="vm-grid vm-pair">
-              <article className="vm-card vm-small" data-rv="">
-                <span className="vm-no mono" aria-hidden="true">01</span>
+            <div className="vm-pair">
+              <article className="vm-card" data-rv="">
                 <h3>Global perspective</h3>
                 <p>We work with a global mindset, and keep a close understanding of local market dynamics so our solutions stay locally relevant.</p>
               </article>
-              <article className="vm-card vm-small" data-rv="" style={{ '--d': '120ms' }}>
-                <span className="vm-no mono" aria-hidden="true">02</span>
+              <article className="vm-card" data-rv="" style={{ '--d': '120ms' }}>
                 <h3>Commitment to excellence</h3>
                 <p>We do not just develop software. We engineer digital experiences that drive business growth and create competitive advantages.</p>
               </article>
@@ -177,7 +169,7 @@ export default function AboutPage() {
                 <ul className="ab-ticks">
                   {APPROACH.map((t, i) => (
                     <li key={t} style={{ '--d': `${i * 120}ms` }}>
-                      <span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{t}<i aria-hidden="true">→</i>
+                      {t}
                     </li>
                   ))}
                 </ul>
@@ -191,10 +183,9 @@ export default function AboutPage() {
               </div>
             </div>
             <h3 className="ab-sub ab-why-title" data-rv="">Why choose Yaa Creations</h3>
-            <ul className="ab-why">
+            <ul className="ab-why rule-grid">
               {WHY.map(([title, text], i) => (
                 <li key={title} data-rv="" style={{ '--d': `${i * 100}ms` }}>
-                  <b className="mono" aria-hidden="true">0{i + 1}</b>
                   <h4>{title}</h4>
                   <p>{text}</p>
                 </li>
@@ -217,62 +208,29 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="section industries" aria-labelledby="industries-title">
-          <div className="ind-bg" aria-hidden="true">
-            <i className="ind-orb o1" />
-            <i className="ind-orb o2" />
-            <i className="ind-orb o3" />
-            <i className="ind-grid" />
-            <i className="ind-beam" />
-            {Array.from({ length: 22 }, (_, n) => (
-              <b key={n} className="ind-dot" style={{ left: `${(n * 37) % 100}%`, top: `${(n * 53 + 11) % 100}%`, '--s': `${6 + (n % 5) * 2}s`, '--dl': `${-(n % 7) * 1.3}s`, '--sz': `${2 + (n % 3)}px` }} />
-            ))}
-          </div>
           <div className="wrap">
-            <div className="ix-hero">
-              <div className="ix-copy">
-                <p className="ix-eyebrow">Who we build for</p>
-                <h2 id="industries-title">Industries We <span>Serve</span></h2>
-                <p className="ix-lede">From hospitals to classrooms, we build software around how each industry already works.</p>
-                <div className="ix-cta">
-                  <Link className="ix-btn" href="/services">Explore our solutions <span aria-hidden="true">→</span></Link>
-                  <Link className="ix-ghost" href="/contact"><i aria-hidden="true">▶</i> Talk to us</Link>
-                </div>
-              </div>
-              <div className="ix-hub" aria-hidden="true">
-                <i className="ix-ring r1" /><i className="ix-ring r2" />
-                <svg className="ix-links" viewBox="0 0 100 100" preserveAspectRatio="none">
-                  {INDUSTRIES.map((_, i) => {
-                    const t = (i / INDUSTRIES.length) * Math.PI * 2 - Math.PI / 2;
-                    return <line key={i} x1="50" y1="50" x2={50 + 38 * Math.cos(t)} y2={50 + 36 * Math.sin(t)} />;
-                  })}
-                </svg>
-                <div className="ix-core"><i /><img src="/mark.svg" alt="" width="64" height="64" /></div>
-                {INDUSTRIES.map(([name, , icon], i) => {
-                  const t = (i / INDUSTRIES.length) * Math.PI * 2 - Math.PI / 2;
-                  return (
-                    <span key={name} className="ix-tile" style={{ left: `${50 + 38 * Math.cos(t)}%`, top: `${50 + 36 * Math.sin(t)}%`, '--k': i }}>
-                      <svg viewBox="0 0 24 24" {...ICON}>{icon}</svg>
-                      {name}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-            <ul className="industry-grid">
+            <header className="section-head">
+              <p className="eyebrow">Who we build for</p>
+              <h2 id="industries-title">Industries we serve</h2>
+              <p>From hospitals to classrooms, we build software around how each industry already works.</p>
+            </header>
+            <ul className="industry-grid rule-grid">
               {INDUSTRIES.map(([name, text, icon], i) => (
-                <li key={name} className="industry" style={{ '--i': i }}>
-                  <div className="industry-top">
-                    <span className="industry-icon"><svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}>{icon}</svg></span>
-                    <span className="industry-num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
+                <li key={name} className="industry">
+                  <span className="tile"><svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}>{icon}</svg></span>
                   <h3>{name}</h3>
                   <p className="industry-desc">{IND_DESC[i]}</p>
                   <ul className="industry-tags">
                     {text.split(', ').map((t) => <li key={t}>{t}</li>)}
                   </ul>
-                  <span className="industry-go" aria-hidden="true">→</span>
                 </li>
               ))}
+              <li className="industry industry-cta">
+                <h3>Another industry?</h3>
+                <p className="industry-desc">Tell us how your work runs, and we will build around it.</p>
+                <Link className="btn btn-solid btn-small" href="/contact">Talk to us</Link>
+                <Link className="h-link" href="/services">Explore our solutions <span aria-hidden="true">→</span></Link>
+              </li>
             </ul>
           </div>
         </section>
@@ -285,15 +243,8 @@ export default function AboutPage() {
             <GovCards />
           </div>
         </section>
-        <section className="section cta-band">
-          <div className="wrap">
-            <h2>What should we build for you?</h2>
-            <Link className="btn btn-solid" href="/contact">Book a Demo</Link>
-          </div>
-        </section>
       </main>
       <ServicesFx />
-      <IndustryFx />
       <Counters />
     </>
   );

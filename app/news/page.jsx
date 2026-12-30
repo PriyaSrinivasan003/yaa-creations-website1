@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Counters from '@/components/Counters';
 import NewsReader from '@/components/NewsReader';
 import LiteEmbed from '@/components/LiteEmbed';
-import { PRESS } from '@/lib/press';
+import { LINKED } from '@/lib/press';
 
 export const metadata = {
   alternates: { canonical: '/news' },
@@ -68,7 +68,7 @@ const ROAD = [
 ];
 
 // The outlets that do not already have a card above
-const ALSO = PRESS.filter(({ name }) => !COVERAGE.some(({ pub }) => pub === name));
+const ALSO = LINKED.filter(({ name }) => !COVERAGE.some(({ pub }) => pub === name));
 
 export default function NewsPage() {
   return (

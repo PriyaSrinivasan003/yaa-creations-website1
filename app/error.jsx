@@ -7,7 +7,7 @@ import Link from 'next/link';
 export default function Error({ error, reset }) {
   useEffect(() => { console.error(error); }, [error]);
   return (
-    <main id="main" className="nf">
+    <main id="main" className="nf graph">
       <div className="wrap nf-body">
         <p className="eyebrow">Something went wrong</p>
         <h2>We hit a snag loading this page.</h2>

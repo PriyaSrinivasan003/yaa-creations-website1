@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Hero from '@/components/home/Hero';
 import JourneyPath from '@/components/home/JourneyPath';
 import Products from '@/components/home/Products';
+import HumanAi from '@/components/home/HumanAi';
 import TechStack from '@/components/TechStack';
 import Clients from '@/components/Clients';
 import PublicWork from '@/components/home/PublicWork';
@@ -29,7 +30,7 @@ export default function HomePage() {
             <p className="h-statement">
               {STORY.split(' ').map((word, i) => <span key={i}>{word} </span>)}
             </p>
-            <dl className="h-ledger">
+            <dl className="h-ledger rule-grid">
               <div><dt>years building</dt><dd className="mono"><span data-count="7">7</span></dd></div>
               <div><dt>projects delivered</dt><dd className="mono"><span data-count="100">100</span><em>+</em></dd></div>
               <div><dt>countries served</dt><dd className="mono"><span data-count="7">7</span></dd></div>
@@ -51,12 +52,16 @@ export default function HomePage() {
                 <p className="h-motto-b">எங்கள் கனவுகள் உலகளாவியது!</p>
               </div>
             </blockquote>
+            {/* Background: rings spreading from one small point. They warm to amber when the motto turns to Tamil. */}
+            <div className="motto-bg" aria-hidden="true"><i /><i /><i /><i /><b /></div>
           </div>
         </section>
 
         <JourneyPath />
 
         <Products />
+
+        <HumanAi />
 
         {/* Tech stack */}
         <section className="h-section h-tech" aria-labelledby="tech-title">
@@ -77,22 +82,6 @@ export default function HomePage() {
 
         <Press />
 
-        {/* Closing */}
-        <section className="h-close" aria-labelledby="closing-title">
-          <svg className="closing-lines" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M0 80C300 80 380 430 600 430" />
-            <path pathLength="1" d="M0 540C260 540 420 430 600 430" />
-            <path pathLength="1" d="M1200 40C900 40 820 430 600 430" />
-            <path pathLength="1" d="M1200 500C940 500 760 430 600 430" />
-          </svg>
-          <div className="wrap">
-            <h2 id="closing-title">What should we build for you?</h2>
-            <p>Four short questions are enough to start.</p>
-            <Link className="magnetic" href="/contact">
-              <span>Book a Demo</span>
-            </Link>
-          </div>
-        </section>
       </main>
       <HomeEffects />
     </>

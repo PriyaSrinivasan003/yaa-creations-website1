@@ -1,0 +1,5 @@
+tamil-nadu-seal.webp is the seal of the Government of Tamil Nadu, taken from Wikimedia Commons
+("Seal of Tamil Nadu.svg", marked public domain there) and reduced in size.
+The seal is official insignia and contains the State Emblem of India: its use is governed by law, not by copyright.
+It is shown on this site only to name the government bodies we built systems for. Confirm that use with the
+client before publishing, and replace the file with one they supply if they prefer.

@@ -39,7 +39,8 @@ const STEPS = [
 export default function ContactPage() {
   return (
     <>
-      <main id="main" className="contact-page light">
+      <main id="main" className="contact-page">
+        <div className="contact-top graph">
         <section className="wrap contact-hero">
           <div>
             <p className="eyebrow">Contact</p>
@@ -59,6 +60,7 @@ export default function ContactPage() {
             </g>
           </svg>
         </section>
+        </div>
         <section className="wrap contact-layout" aria-label="Get in touch">
           <ContactChat />
           <aside className="reach">
@@ -91,7 +93,7 @@ export default function ContactPage() {
         </section>
         <section className="wrap next-steps" aria-labelledby="steps-title">
           <h2 id="steps-title" className="eyebrow">What happens next</h2>
-          <ol>
+          <ol className="rule-grid">
             {STEPS.map(([title, text], i) => (
               <li key={title}>
                 <span className="mono" aria-hidden="true">0{i + 1}</span>
@@ -104,7 +106,7 @@ export default function ContactPage() {
         <section className="wrap offices" aria-labelledby="offices-title">
           <p className="eyebrow">Our offices</p>
           <h2 id="offices-title">Rasipuram to the world.</h2>
-          <ul className="office-grid">
+          <ul className="office-grid rule-grid">
             {OFFICES.map(([code, country, role, addr, phone, tel, mail]) => (
               <li key={country + role} className="office">
                 <span className="flag" role="img" aria-label={`Flag of ${country}`}>{FLAGS[code]}</span>

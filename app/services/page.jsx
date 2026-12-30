@@ -29,31 +29,22 @@ const FACTS = [
 const pad = (n) => String(n + 1).padStart(2, '0');
 
 export default function ServicesPage() {
-  const words = SERVICES.map((s) => s.name);
   return (
     <>
       <main id="main" className="services">
         {/* Opening statement */}
-        <section className="wrap sx-hero">
+        <section className="sx-hero graph">
+          <div className="wrap">
           <p className="eyebrow">Services · {SERVICES.length} ways we work with you</p>
-          <h1>
-            <span className="sx-line"><span>We build.</span></span>
-            <span className="sx-line"><span className="accent">We run.</span></span>
-            <span className="sx-line"><span>We improve.</span></span>
-          </h1>
+          <h1>We build. We run. We improve.</h1>
           <div className="sx-hero-foot">
             <p className="lede">Every business is different, so your software should be too. We are a strategic technology partner, not just a software company, serving Rasipuram, India, Singapore and Canada.</p>
             <Link className="btn btn-solid" href="/contact">Start with a brief <span aria-hidden="true">→</span></Link>
           </div>
+          </div>
         </section>
 
-        <div className="sx-marquee" aria-hidden="true">
-          <div className="sx-marquee-track">
-            {[0, 1].map((c) => <span key={c}>{words.map((w) => <b key={w}>{w}<i>✺</i></b>)}</span>)}
-          </div>
-        </div>
-
-        <section className="wrap sx-facts" aria-label="Yaa Creations in numbers">
+        <section className="wrap sx-facts rule-grid" aria-label="Yaa Creations in numbers">
           {FACTS.map(([n, mark, label]) => (
             <p key={label}><strong className="mono"><span data-count={n}>{n}</span>{mark}</strong><span>{label}</span></p>
           ))}
@@ -78,10 +69,10 @@ export default function ServicesPage() {
 
         {/* One block per service */}
         {SERVICES.map((s, n) => (
-          <section key={s.id} id={s.id} className={`sx-svc c${n % 4}`} aria-labelledby={`${s.id}-title`}>
+          <section key={s.id} id={s.id} className="sx-svc" aria-labelledby={`${s.id}-title`}>
             <div className="wrap sx-grid">
-              <header className={['ai', 'custom'].includes(s.id) ? 'sx-side sx-card' : 'sx-side'} data-rv="">
-                <span className="sx-no mono" aria-hidden="true">{pad(n)}</span>
+              <header className="sx-side" data-rv="">
+                <p className="eyebrow">Service {pad(n)}</p>
                 <img className="sx-art" src={`/services/${s.id}.svg`} alt="" loading="lazy" />
                 <h2 id={`${s.id}-title`}>{s.name}</h2>
                 <p className="sx-tag">{s.tagline}</p>
@@ -93,10 +84,8 @@ export default function ServicesPage() {
                 <ul className="sx-offers">
                   {s.offers.map(([title, text], i) => (
                     <li key={title} data-rv="" style={{ '--d': `${i * 60}ms` }}>
-                      <span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                       <h4>{title}</h4>
                       <p>{text}</p>
-                      <span className="sx-arrow" aria-hidden="true">↗</span>
                     </li>
                   ))}
                 </ul>
@@ -107,7 +96,7 @@ export default function ServicesPage() {
                     <ol>
                       {s.steps.map((step, i) => (
                         <li key={step}>
-                          <span className="mono">{i + 1}</span>
+                          <span className="eyebrow">Step {i + 1}</span>
                           <b>{step}</b>
                           <span>{s.stepNotes?.[i]}</span>
                         </li>
@@ -131,11 +120,11 @@ export default function ServicesPage() {
         <section className="sx-process" aria-labelledby="process-title">
           <div className="wrap">
             <p className="eyebrow">Our development process</p>
-            <h2 id="process-title">Six steps, <span className="accent">no surprises.</span></h2>
-            <ol className="sx-proc">
+            <h2 id="process-title">Six steps, no surprises.</h2>
+            <ol className="sx-proc rule-grid">
               {PROCESS.map(([title, text], i) => (
                 <li key={title} data-rv="" style={{ '--d': `${i * 90}ms` }}>
-                  <span className="sx-big mono" aria-hidden="true">{i + 1}</span>
+                  <span className="eyebrow">Step {i + 1}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </li>
@@ -164,17 +153,6 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* Close */}
-        <section className="sx-close">
-          <div className="wrap">
-            <p className="eyebrow">Your turn</p>
-            <h2>What’s the one digital solution your business needs <span className="accent">right now?</span></h2>
-            <div className="sx-close-actions">
-              <Link className="btn btn-solid" href="/contact">Book a Demo</Link>
-              <Link className="btn btn-line" href="/products">See what we ship</Link>
-            </div>
-          </div>
-        </section>
       </main>
       <ServicesFx />
       <Counters />

@@ -7,12 +7,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main" className="nf">
-      <div className="nf-orbit" aria-hidden="true">
-        <span className="nf-planet" />
-        <span className="nf-ring" />
-        <span className="nf-ring two" />
-      </div>
+    <main id="main" className="nf graph">
       <div className="wrap nf-body">
         <p className="eyebrow">Error 404</p>
         <h1 className="mono nf-code" aria-label="404"><span>4</span><span>0</span><span>4</span></h1>
