@@ -407,7 +407,7 @@ export default function AssistantChat() {
       </section>
 
       <button
-        type="button" ref={launcher} className="assist-launch" data-cursor="drag"
+        type="button" ref={launcher} className="assist-launch"
         onClick={() => { if (!moved.current) setOpen((o) => !o); }}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
         aria-expanded={open} aria-controls="yaa-assist" title="Click to chat, or drag me anywhere"

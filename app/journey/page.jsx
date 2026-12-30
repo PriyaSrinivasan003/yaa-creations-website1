@@ -11,7 +11,7 @@ export default function JourneyPage() {
   return (
     <>
       <main id="main">
-        <section className="trail" aria-labelledby="journey-title">
+        <section className="trail night graph" aria-labelledby="journey-title">
           <div className="track">
             <svg className="wire wire-dim" aria-hidden="true">
               <path />

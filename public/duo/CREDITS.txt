@@ -1,0 +1,4 @@
+head.bin is derived from "Infinite, 3D Head Scan" by Lee Perry-Smith (www.triplegangers.com, www.ir-ltd.net),
+licensed under a Creative Commons Attribution 3.0 Unported License: https://creativecommons.org/licenses/by/3.0/
+Obtained from the three.js examples (LeePerrySmith.glb). Changes: positions and normals were compressed, and the
+texture coordinates removed.

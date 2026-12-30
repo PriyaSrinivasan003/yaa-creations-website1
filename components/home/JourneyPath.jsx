@@ -14,7 +14,6 @@ const YEARS = [
   { year: '2026', title: 'From Rasipuram to the World', text: 'Five products and seven countries.', src: '/life/pongal.jpg', focus: '50% 30%', alt: 'The Yaa Creations team in traditional dress celebrating Pongal 2026 at the office' },
 ];
 const N = YEARS.length;
-const SLAB = [1, 2, 3, 4, 5];
 const SPRING = 4.8; // how quickly cards settle: higher is faster
 
 // Where a card sits, by how many steps it is from the spotlight: -2, -1 (just been), 0 (spotlight), 1, 2 … 5 (still to come).
@@ -36,10 +35,6 @@ const NARROW = {
   y: [0, 0.2, 0.47, 0.75, 0.88, 0.95, 1, 1.05],
   s: [0.4, 0.46, 1, 0.46, 0.36, 0.3, 0.3, 0.3],
 };
-
-// Waiting cards slant (lean) and turn away (turn), in degrees; both reach 0 in the spotlight, so that card stands straight.
-const LEAN = [7, 6, 0, -6, -6, -6, -6, -6];
-const TURN = [-42, -38, 0, 36, 38, 38, 38, 38];
 
 /** A smooth curve through the list, read at step o. */
 function at(list, o) {
@@ -80,9 +75,8 @@ export default function JourneyPath() {
         const x = at(map.x, o) * W - w / 2;
         // A slow float, each card in its own time; the spotlight card moves least
         const drift = m.clock * 0.9 + i * 1.7;
-        const y = at(map.y, o) * H - h / 2 + Math.sin(drift) * (3 + 4 * Math.min(near, 1));
-        const lean = at(LEAN, o) + Math.cos(drift * 0.8) * 1.1 * Math.min(near, 1);
-        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${lean.toFixed(2)}deg) perspective(1100px) rotateY(${at(TURN, o).toFixed(2)}deg) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, ${s.toFixed(4)})`;
+        const y = at(map.y, o) * H - h / 2 + Math.sin(drift) * 3 * Math.min(near, 1);
+        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, 1)`;
         card.style.opacity = clamp(Math.min(o + 1.45, 4.45 - o) / 0.4).toFixed(3);
         card.style.zIndex = Math.round(20 - near * 2);
         card.style.setProperty('--o', Math.min(Math.max(o, -1), 1).toFixed(3));
@@ -202,7 +196,12 @@ export default function JourneyPath() {
           </div>
         </div>
         <div className="jp-stage" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
-          <svg className="jp-line" aria-hidden="true"><path className="jp-haze" /><path /><path className="jp-shine" /><path className="jp-pulse" pathLength="1" /></svg>
+          {/* Background: a soft glow behind the spotlight, and the current year in large outline figures */}
+          <div className="jp-bg" aria-hidden="true">
+            <i className="jp-glow" />
+            {YEARS.map((y, i) => <b key={y.year} className={i === active ? 'is-on' : ''}>{y.year.slice(0, 4)}</b>)}
+          </div>
+          <svg className="jp-line" aria-hidden="true"><path /><path className="jp-pulse" pathLength="1" /></svg>
           <ol>
             {YEARS.map((y, i) => (
               <li
@@ -214,10 +213,7 @@ export default function JourneyPath() {
                 onPointerLeave={(e) => { settle(e.currentTarget); if (e.pointerType === 'mouse') setHovered(null); }}
               >
                 <div className="jp-tilt">
-                  {/* The slab: thin layers stacked behind the photo give the card its thickness */}
-                  {SLAB.map((n) => <i key={n} className="jp-slab" style={{ '--n': n }} aria-hidden="true" />)}
                   <div className="jp-photo"><img src={y.src} alt={y.alt} width="800" height="1100" loading="lazy" draggable="false" style={{ objectPosition: y.focus }} /></div>
-                  <span className="jp-light" aria-hidden="true" />
                   <h3 className="jp-tag mono">{y.year}</h3>
                   <div className="jp-say">
                     <p className="jp-title">{y.title}</p>

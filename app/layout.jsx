@@ -1,8 +1,7 @@
 // Shared by every page: fonts, styles, loader, page transition, cursor, menu and footer.
 import fs from 'node:fs';
 import path from 'node:path';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
+import { IBM_Plex_Mono, Manrope, Newsreader, Noto_Serif_Tamil, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/styles/main.css';
 import '@/styles/footer.css';
 import '@/styles/journey.css';
@@ -22,6 +21,17 @@ import Footer from '@/components/Footer';
 import AssistantChat from '@/components/AssistantChat';
 import { PRODUCTS } from '@/lib/products';
 import { SITE_URL } from '@/lib/site';
+import { themeScript } from '@/lib/theme';
+
+// Headings, text and small labels. Next.js downloads them at build time and serves them with the site.
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap', preload: false });
+// The newspaper face, used only by the press section on the home page
+const newsreader = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-news', display: 'swap', preload: false });
+// Tamil text, wherever it appears: a traditional face with thick and thin strokes. It holds no Latin letters here,
+// so English text beside it keeps the fonts above.
+const tamil = Noto_Serif_Tamil({ subsets: ['tamil'], variable: '--font-tamil', display: 'swap', preload: false });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,7 +84,8 @@ const jsonLd = {
 };
 
 export const viewport = {
-  themeColor: '#0B0F0E',
+  // The theme-color tag is added by the script in lib/theme.js.
+  colorScheme: 'light dark',
   viewportFit: 'cover',
 };
 
@@ -92,22 +103,15 @@ const boot = `(function (d) {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${jakarta.variable} ${manrope.variable} ${plexMono.variable} ${newsreader.variable} ${tamil.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Kaushan+Script&family=UnifrakturMaguntia&display=swap" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       </head>
       <body>
         <div className="loader" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
-        <div className="curtain" aria-hidden="true"><img src="/mark.svg" alt="" /></div>
-        <div className="cursor-dot" aria-hidden="true" />
-        <div className="cursor-ring" aria-hidden="true" />
+        <div className="curtain" aria-hidden="true"><img src="/mark-light.webp" alt="" /></div>
         <SiteEffects />
         <a className="skip" href="#main">Skip to content</a>
         <Header />

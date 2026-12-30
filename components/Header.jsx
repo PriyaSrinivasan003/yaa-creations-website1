@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { smooth } from '@/lib/motion';
+import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 
 const LINKS = [
   ['/', 'Home'],
@@ -48,7 +50,7 @@ export default function Header() {
     <header className="site-header">
       <div className="bar">
         <Link className="brand" href="/" aria-label="Yaa Creations home">
-          <img src="/logo.svg" alt="Yaa Creations. We Make IT Happen" width="165" height="48" />
+          <Logo alt="" />
         </Link>
         <nav className={open ? 'nav is-open' : 'nav'} id="site-nav" aria-label="Main" onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {LINKS.map(([href, label]) => (
@@ -56,6 +58,7 @@ export default function Header() {
           ))}
           <Link className="nav-demo" href="/contact">Book a Demo</Link>
         </nav>
+        <ThemeToggle />
         <Link className="btn btn-solid btn-small" href="/contact">Book a Demo</Link>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           <span className="sr-only">Menu</span><i /><i />

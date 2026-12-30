@@ -5,8 +5,8 @@ export default function manifest() {
     description: 'AI products and custom software, from Rasipuram to the World.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B0F0E',
-    theme_color: '#0B0F0E',
+    background_color: '#ffffff',
+    theme_color: '#080131',
     icons: [
       { src: '/mark.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

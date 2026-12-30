@@ -1,14 +1,14 @@
 'use client';
 
-// Site-wide behaviour: smooth scroll, loader, page transition, cursor, magnetic buttons.
+// Site-wide behaviour: smooth scroll, loader, page transition.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, smooth, prefersReduced, finePointer, cover, reveal } from '@/lib/motion';
+import { gsap, ScrollTrigger, smooth, prefersReduced, cover, reveal } from '@/lib/motion';
 
-/** Scroll to an element (or the top) through Lenis when it is running. */
+/** Scroll to an element (or the top), clear of the fixed header, through Lenis when it is running. */
 function scrollToTarget(target, immediate = false) {
-  if (smooth.lenis) smooth.lenis.scrollTo(target || 0, { immediate, force: true });
+  if (smooth.lenis) smooth.lenis.scrollTo(target || 0, { immediate, force: true, offset: target ? -(document.querySelector('.site-header')?.offsetHeight ?? 0) : 0 });
   else if (target) target.scrollIntoView();
   else window.scrollTo(0, 0);
 }
@@ -137,62 +137,12 @@ export default function SiteEffects() {
     });
   }, [pathname]);
 
-  /* ---------- Custom cursor ---------- */
-  useEffect(() => {
-    if (!finePointer() || prefersReduced()) return;
-    const doc = document.documentElement;
-    const dot = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-    const to = (el, prop, duration) => gsap.quickTo(el, prop, { duration, ease: 'power3' });
-    const dx = to(dot, 'x', 0.08), dy = to(dot, 'y', 0.08);
-    const rx = to(ring, 'x', 0.35), ry = to(ring, 'y', 0.35);
-    const events = new AbortController();
-    const { signal } = events;
-
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      doc.classList.add('has-cursor');
-      gsap.set([dot, ring], { opacity: 1 });
-      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
-      const target = e.target.closest ? e.target : null;
-      const drag = !!target?.closest('[data-cursor="drag"]');
-      ring.classList.toggle('is-drag', drag);
-      dot.classList.toggle('is-drag', drag);
-      ring.classList.toggle('is-hover', !drag && !!target?.closest('a, button, .tilt'));
-    }, { signal });
-    addEventListener('pointerover', (e) => e.target.tagName === 'IFRAME' && gsap.set([dot, ring], { opacity: 0 }), { signal });
-    // Hide only when the mouse really leaves the window (no element it moved to), not on every edge it crosses.
-    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) gsap.set([dot, ring], { opacity: 0 }); }, { signal });
-    addEventListener('blur', () => gsap.set([dot, ring], { opacity: 0 }), { signal });
-    return () => events.abort();
-  }, []);
-
-  /* ---------- Magnetic buttons (re-bound on each page) ---------- */
-  useEffect(() => {
-    if (!finePointer() || prefersReduced()) return;
-    const events = new AbortController();
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      const label = el.querySelector('span');
-      const REACH = 90;
-      addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        // Measure from the resting centre, not the pulled position.
-        const x = e.clientX - (r.left + r.width / 2 - gsap.getProperty(el, 'x'));
-        const y = e.clientY - (r.top + r.height / 2 - gsap.getProperty(el, 'y'));
-        const near = Math.hypot(x, y) < r.width / 2 + REACH;
-        gsap.to(el, { x: near ? x * 0.35 : 0, y: near ? y * 0.35 : 0, duration: 0.5, overwrite: 'auto' });
-        gsap.to(label, { x: near ? x * 0.12 : 0, y: near ? y * 0.12 : 0, duration: 0.5, overwrite: 'auto' });
-      }, { signal: events.signal });
-    });
-    return () => events.abort();
-  }, [pathname]);
-
   /* ---------- Rest looping animations while off screen ---------- */
   useEffect(() => {
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting));
     });
-    document.querySelectorAll('.flight, .flow, .gv-qr').forEach((el) => watch.observe(el));
+    document.querySelectorAll('.flight, .gv-qr').forEach((el) => watch.observe(el));
     return () => watch.disconnect();
   }, [pathname]);
 

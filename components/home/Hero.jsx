@@ -138,14 +138,14 @@ export default function Hero() {
   const place = PLACES.find((p) => p.name === picked);
 
   return (
-    <section ref={root} className="h-hero" aria-labelledby="hero-title">
+    <section ref={root} className="h-hero night graph" aria-labelledby="hero-title">
       <div className="h-globe">
         <canvas id="globe" aria-hidden="true" />
         <div className="globe-labels" aria-hidden="true" />
       </div>
 
       <div className="wrap h-hero-copy">
-        <p className="h-kicker" data-rise><i aria-hidden="true" />From Rasipuram to the World</p>
+        <p className="h-kicker" data-rise>From Rasipuram to the World</p>
         <h1 id="hero-title">
           <span className="line"><span>Built in</span></span>
           <span className="line"><span className="accent">Rasipuram.</span></span>
