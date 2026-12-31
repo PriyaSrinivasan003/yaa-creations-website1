@@ -142,7 +142,7 @@ export default function SiteEffects() {
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting));
     });
-    document.querySelectorAll('.flight, .gv-qr').forEach((el) => watch.observe(el));
+    document.querySelectorAll('.flight').forEach((el) => watch.observe(el));
     return () => watch.disconnect();
   }, [pathname]);
 
