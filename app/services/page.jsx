@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Counters from '@/components/Counters';
 import ServicesFx from '@/components/ServicesFx';
+import ServiceFigures from '@/components/ServiceFigures';
 import { SERVICES, TECH_GROUPS } from '@/lib/services';
 
 export const metadata = {
@@ -73,7 +74,11 @@ export default function ServicesPage() {
             <div className="wrap sx-grid">
               <header className="sx-side" data-rv="">
                 <p className="eyebrow">Service {pad(n)}</p>
-                <img className="sx-art" src={`/services/${s.id}.svg`} alt="" loading="lazy" />
+                {/* The service's figure, drawn in dots as you scroll (ServiceFigures). The small drawing is the fallback. */}
+                <div className="sx-fig">
+                  <canvas data-fig={s.id} aria-hidden="true" />
+                  <img className="sx-art" src={`/services/${s.id}.svg`} alt="" loading="lazy" />
+                </div>
                 <h2 id={`${s.id}-title`}>{s.name}</h2>
                 <p className="sx-tag">{s.tagline}</p>
                 <p className="sx-intro">{s.intro}</p>
@@ -155,6 +160,7 @@ export default function ServicesPage() {
 
       </main>
       <ServicesFx />
+      <ServiceFigures />
       <Counters />
     </>
   );

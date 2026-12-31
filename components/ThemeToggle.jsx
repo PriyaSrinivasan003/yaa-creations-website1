@@ -1,19 +1,10 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { BROWSER_BAR } from '@/lib/theme';
 
 const root = () => document.documentElement;
 const isDark = () => root().getAttribute('data-theme') === 'dark';
-
-function saved() {
-  try {
-    const value = localStorage.getItem('theme');
-    return value === 'light' || value === 'dark' ? value : null;
-  } catch {
-    return null;
-  }
-}
 
 function apply(theme) {
   root().setAttribute('data-theme', theme);
@@ -28,14 +19,6 @@ function watch(notify) {
 
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(watch, isDark, () => false);
-
-  // Until the visitor chooses, follow the device when it changes.
-  useEffect(() => {
-    const device = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => apply(saved() ?? (device.matches ? 'dark' : 'light'));
-    device.addEventListener('change', sync);
-    return () => device.removeEventListener('change', sync);
-  }, []);
 
   const toggle = () => {
     const next = isDark() ? 'light' : 'dark';
